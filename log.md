@@ -44,3 +44,42 @@ This log tracks the progress, architectural decisions, technical milestones, and
 - [ ] Select simulation suite for EM unit cell modeling (CST Microwave Studio vs. Ansys HFSS).
 - [ ] Finalize diode choice (`SMS-7630-079LF` vs `HSMS-2850`) and procure/import SPICE models into ADS.
 - [ ] Choose PMU IC architecture (ADI LTC3108 for ultra-low $20\text{ mV}$ cold start vs TI BQ25504 for integrated MPPT).
+
+---
+
+## Session 02 — 2026-09-08
+**Focus:** Targeted Literature Survey, Comparative Synthesis Matrix, and Gap Analysis Across RF & PMU Domains
+
+### Objectives
+- Conduct an in-depth literature survey bridging the gap between electromagnetic metasurface rectennas and solid-state nano-power PMUs.
+- Identify benchmark papers across four critical categories (Metasurface Harvesters, Non-linear Diode Modeling, Cold-Start PMUs, Battery-Free Sensor Nodes).
+- Formulate a comparative synthesis matrix highlighting existing limitations and formalizing our project's unique contributions.
+- Compile a comprehensive reference note (`notes/Relevant_Literature_Survey.md`) to serve as the foundation for the Capstone literature review chapter.
+
+### Work Completed
+1. **Curated Literature Categorization across 4 Domains:**
+   - **Category 1: Metasurface Harvesters & Rectifying Surfaces:**
+     - *Almoneef & Ramahi (2012, 2015)*: Investigated foundational SRR particle collectors, subwavelength effective aperture magnification, and 93% microwave dissipation across resistive loads.
+     - *Zhong et al. (IEEE T-MTT 2020)*: Evaluated dual-band (2.45 / 5.8 GHz) direct diode-embedded rectifying metasurfaces demonstrating 76% RF-DC conversion without $50\,\Omega$ feedlines.
+   - **Category 2: Non-Linear Diode Modeling & Direct Conjugate Matching:**
+     - *Hagerty et al. (IEEE T-MTT 2004)*: Extracted Harmonic Balance (HB) non-linear characterization methods for input-power-dependent diode impedance ($P_{\text{in}}$-dependence).
+     - *Fowler et al. (Opt. Mater. Express 2022)*: Analyzed 2.4 GHz ultrathin ambient Wi-Fi energy harvesting absorbers and experimental horn/router illumination testbeds.
+   - **Category 3: Power Management Units (PMU), Cold-Start & MPPT:**
+     - *Vera et al. (IEEE 2021)* & *Peters et al. (IEEE JSSC 2018)*: Deconstructed cold-start trade-offs: TI BQ25504 (high efficiency >85%, MPPT, but requires $\ge 330\text{ mV}$ cold start) vs. ADI LTC3108 (resonant Meissner step-up starting at $20\text{ mV}$, 40–60% efficiency).
+   - **Category 4: Battery-Free Wireless Sensor Nodes (System Demonstrations):**
+     - *Marian et al. (IEEE TPEL)*: Analyzed complete autonomous Wi-Fi-powered sensor nodes and derived energy duty-cycling equations ($T_{\text{cycle}} = E_{\text{burst}} / P_{\text{harvested}}$) achieving periodic burst transmission.
+2. **Synthesis Matrix & Research Gap Articulation:**
+   - Developed a 5-point comparative synthesis matrix mapping existing literature shortcomings (resistive-only dissipation, absence of PMU regulation, manual wiring parasitics, high cold-start thresholds).
+   - Positioned the project's unique gap closure: unifies subwavelength metasurface aperture collection, parasitic-free embedded PCB traces, direct conjugate diode matching, and ultra-low cold-start PMU regulation into a self-sustaining IoT node.
+3. **Documentation Generation:**
+   - Authored `notes/Relevant_Literature_Survey.md` with Obsidian tags, back-links to foundational analyses, and LaTeX mathematical formalisms.
+
+### Key Technical Decisions
+- **Literature Review Chapter Structure:** Established a 4-pillar thesis structure (Metasurface Absorbers $\rightarrow$ Rectifier & Harmonic Balance $\rightarrow$ Ultra-Low Voltage PMU Cold-Start $\rightarrow$ Autonomous Sensor Integration).
+- **PMU Topology Strategy:** Confirmed that literature strictly validates either a 2-stage voltage doubler front-end to clear BQ25504's $330\text{ mV}$ cold-start floor or an LTC3108 transformer-coupled step-up topology to harvest directly from the sub-$100\text{ mV}$ open-circuit regime observed in ambient tests.
+
+### Next Steps & Open Items
+- [ ] Construct ADS Harmonic Balance simulation workspace to model `SMS-7630-079LF` input impedance $Z_{\text{diode}}(P_{\text{in}}, f)$ from $-30\text{ dBm}$ to $0\text{ dBm}$ at $2.45\text{ GHz}$.
+- [ ] Begin unit cell geometric parameterization (patch size, dielectric substrate selection e.g., Rogers RO4350B vs FR-4) in CST Microwave Studio / Ansys HFSS.
+- [ ] Finalize the cold-start PMU architecture decision matrix and generate preliminary LTspice schematic for LTC3108 vs BQ25504.
+
