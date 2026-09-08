@@ -1,0 +1,24 @@
+# Obsidian local workspace state
+.obsidian/workspace.json
+
+# OS generated files
+.DS_Store
+*.tmp
+*~
+
+# CAD & Simulation transient caches
+*.asv
+*.bak
+*.log
+*.pdsbak
+*.sav
+*.cst_temp/
+*.hfssresults/
+*.ads_temp/
+
+# Python / build
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
