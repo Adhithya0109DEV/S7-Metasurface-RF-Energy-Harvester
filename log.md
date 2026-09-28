@@ -1,7 +1,7 @@
 ---
 title: "Project Progress Log"
 project: "2.4 GHz Metasurface RF Energy Harvester with Integrated PMU"
-last_updated: 2026-09-08
+last_updated: 2026-09-28
 tags:
   - project/log
   - s7-capstone
@@ -82,4 +82,46 @@ This log tracks the progress, architectural decisions, technical milestones, and
 - [ ] Construct ADS Harmonic Balance simulation workspace to model `SMS-7630-079LF` input impedance $Z_{\text{diode}}(P_{\text{in}}, f)$ from $-30\text{ dBm}$ to $0\text{ dBm}$ at $2.45\text{ GHz}$.
 - [ ] Begin unit cell geometric parameterization (patch size, dielectric substrate selection e.g., Rogers RO4350B vs FR-4) in CST Microwave Studio / Ansys HFSS.
 - [ ] Finalize the cold-start PMU architecture decision matrix and generate preliminary LTspice schematic for LTC3108 vs BQ25504.
+
+---
+
+## Session 03 — 2026-09-28
+**Focus:** Project Presentation Deck Development, Academic Formalization, and Architecture Visualization in LaTeX Beamer
+
+### Objectives
+- Create a professional, mathematically grounded academic presentation deck for the S7 project evaluation.
+- Configure team and departmental metadata, aligning terminology with NIT Calicut Final Year B.Tech Project requirements.
+- Articulate the core problem statement, project scope, and 5 concrete technical objectives spanning metasurface RF and PMU domains.
+- Synthesize an end-to-end native vector block diagram illustrating the 50/50 division of work between applied electromagnetics and solid-state power circuits.
+- Establish clean compilation workflows and ignore rules for LaTeX auxiliary build artifacts.
+
+### Work Completed
+1. **Beamer Presentation Suite Initialization (`docs/presentations/`):**
+   - Engineered `docs/presentations/main.tex` using the LaTeX Beamer `Madrid` theme styled with a custom high-contrast engineering palette (`DeepNavy`, `SlateBlue`, `AccentTeal`, `CardBg`).
+   - Cleanly compiled `docs/presentations/main.pdf` (10 widescreen 16:9 slides) with zero warnings and zero compilation errors.
+2. **Metadata & Academic Attribution Configuration:**
+   - Formalized project credentials: Team members Adhithya Dev M P (B230627EE), Aswin R (B230851EE), A Srinidhi (B230719EE), and Aravind N R (B230194EE) under the Department of Electrical and Electronics Engineering.
+   - Credited project guide: Dr. Natesan Yogesh (Associate Professor, Department of Physics, NIT Calicut).
+   - Removed informal capstone phrasing, updating institute and project scope designations to "Final Year B.Tech Project (S7/S8)".
+3. **Slide Content Engineering & Structural Refinements:**
+   - **Slide Economy:** Removed generic agenda/outline slides to optimize presenter pacing and technical density within evaluation time limits.
+   - **Humanized Problem Statement:** Clearly framed the "Sub-Threshold Dead Zone", ambient RF dispersion (Friis $1/R^2$ scaling to $-20\text{ dBm}$ to $-10\text{ dBm}$), standard $50\,\Omega$ matching insertion losses ($>30\%$), and the $330\text{ mV}$ PMU cold-start wall.
+   - **Concrete Objectives:** Outlined 5 clear milestones: (1) Subwavelength 2.45 GHz unit cell design with $>85\%$ absorption, (2) Direct complex conjugate diode matching eliminating $50\,\Omega$ feedlines, (3) Parasitic-minimized PCB DC collection grid, (4) Sub-$50\text{ mV}$ PMU cold-start circuit, and (5) Duty-cycled BLE/microcontroller telemetry prototype.
+4. **Vector Architecture Diagramming:**
+   - Developed an end-to-end TikZ vector system architecture diagram visualizing the complete signal pipeline: Ambient 2.45 GHz Wi-Fi/BLE waves $\rightarrow$ Metasurface Aperture ($N \times M$ array) $\rightarrow$ Integrated Rectifier ($Z_{\text{meta}} = Z_{\text{diode}}^*$) $\rightarrow$ DC Collection Bus $\rightarrow$ Nano-Power PMU $\rightarrow$ Regulated 3.3 V Output & Intermittent IoT Node.
+   - Explicitly visualized the equal 50/50 division of effort between RF/Metamaterial front-end and PMU/Power electronics back-end.
+5. **Repository Maintenance:**
+   - Configured `.gitignore` to track source files while suppressing LaTeX build byproducts (`.aux`, `.nav`, `.out`, `.snm`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`).
+
+### Key Technical Decisions
+- **Slide Deck Aesthetic & Typography:** Chose widescreen 16:9 aspect ratio (`aspectratio=169`) with card-based structured blocks and native TikZ vector graphics over raster images for crisp projection.
+- **Narrative Framing:** Focused the academic defense on addressing the fundamental physics bottlenecks (dilute power density + diode turn-on barrier) rather than treated as a routine antenna-rectifier assembly.
+- **Milestone Distribution:** Enforced an explicit 50/50 distribution in project objectives to satisfy both Applied Electromagnetics and Power Electronics academic evaluation rubrics.
+
+### Next Steps & Open Items
+- [ ] Construct ADS Harmonic Balance simulation workspace to model `SMS-7630-079LF` input impedance $Z_{\text{diode}}(P_{\text{in}}, f)$ from $-30\text{ dBm}$ to $0\text{ dBm}$ at $2.45\text{ GHz}$.
+- [ ] Begin unit cell geometric parameterization (patch size, dielectric substrate selection e.g., Rogers RO4350B vs FR-4) in CST Microwave Studio / Ansys HFSS.
+- [ ] Finalize the cold-start PMU architecture decision matrix and generate preliminary LTspice schematic for LTC3108 vs BQ25504.
+- [ ] Prepare rehearsal notes and timing walkthrough for the S7 initial evaluation presentation.
+
 
