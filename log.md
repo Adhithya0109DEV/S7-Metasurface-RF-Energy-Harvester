@@ -1,7 +1,7 @@
 ---
 title: "Project Progress Log"
-project: "2.4 GHz Metasurface RF Energy Harvester with Integrated PMU"
-last_updated: 2026-09-28
+project: "Energy Harvesting Metasurface for Low Power IoT Devices"
+last_updated: 2026-09-29
 tags:
   - project/log
   - s7-capstone
@@ -123,5 +123,45 @@ This log tracks the progress, architectural decisions, technical milestones, and
 - [ ] Begin unit cell geometric parameterization (patch size, dielectric substrate selection e.g., Rogers RO4350B vs FR-4) in CST Microwave Studio / Ansys HFSS.
 - [ ] Finalize the cold-start PMU architecture decision matrix and generate preliminary LTspice schematic for LTC3108 vs BQ25504.
 - [ ] Prepare rehearsal notes and timing walkthrough for the S7 initial evaluation presentation.
+
+---
+
+## Session 04 — 2026-09-29
+**Focus:** Project Re-Titling, Comprehensive Literature Synthesis, Presentation Deck Content Formulation, and Theoretical Modeling
+
+### Objectives
+- Realize project title revision to **"Energy Harvesting Metasurface for Low Power IoT Devices"**.
+- Conduct an in-depth literature survey across the 8 repository papers, extracting quantitative benchmarks for presentation slides.
+- Formalize technical problem definition, simplified problem statements, and identified research gaps.
+- Establish simulation input signal models (RF AC front-end vs. DC PMU back-end, multimodal waveforms).
+- Derive and formalize core theoretical governing equations across metasurface absorption, active diode tuning, non-linear rectification, and intermittent IoT energy budgeting.
+- Engineer minimalist 2D flat vector infographic image generation prompts for visual presentation assets.
+
+### Work Completed
+1. **Title & Workspace Metadata Realignment:**
+   - Formally updated project title to **"Energy Harvesting Metasurface for Low Power IoT Devices"** in project logs and YAML frontmatter.
+2. **Multi-Paper Literature Synthesis & IoT Applicability Analysis:**
+   - Synthesized key metrics across foundational and newly collected papers (*Liu et al. 2025, Wang et al. 2023, Vinod et al. 2025, Lei et al. 2026, Chaudhary et al. 2026, Almoneef & Ramahi, Hagerty et al.*).
+   - Quantified the intermittent burst computing model ($T_{\text{cycle}} = E_{\text{burst}} / P_{\text{harvested}}$) to bridge the sub-milliwatt ambient RF reality ($20\text{--}100\,\mu\text{W}$) with active sensor transmission bursts ($15\text{--}30\text{ mW}$).
+3. **Simulation Signal Modeling & Multimodal Waveform Physics:**
+   - Formulated signal models for ADS (CW $2.45\text{ GHz}$, Touchstone `.s1p` field co-simulation, multi-carrier high-PAPR OFDM) and LTspice (Thevenin $V_{\text{oc}} + R_{\text{int}}$, pulsed beacon DC sources, behavioral non-linear $I\text{-}V$ sources).
+   - Validated multimodal waveform generation arising from structural multi-resonance (Modes 1–4), multi-carrier ambient Wi-Fi, and diode non-linear harmonic generation ($2f_0, 3f_0$).
+4. **Slide Deck Content Engineering (with Speaker Elaboration Notes):**
+   - **Introduction Slide:** 4 high-impact bullets detailing IoT battery bottlenecks, ambient RF ubiquity, metasurface aperture benefits, and end-to-end co-design.
+   - **Literature Survey (2 Slides, 4 points each):** Slide 1 covering EM architectures (FSS superstrates, H-patch cavities, DGS backside bay, 2nd-order multimode loops) and Slide 2 covering rectification, diode selection (`SMS7630` vs `HSMS-2850`), direct conjugate matching, and cold-start ICs.
+   - **Research Gap Slide (4 points):** Voltage/power scale mismatch, the miniaturization paradox ($A_{\text{eff}}$ vs. compact IoT footprint), lumped element parasitic/Ohmic loss management, and non-linear AC-to-DC conversion limits.
+   - **Problem Definition & Simplified Problem Statements:** Crafted on-screen academic definition and natural, plain-language conversational versions.
+   - **Theoretical Foundation (2 Slides, 3 points each with equations):**
+     - *Slide 1:* Wave impedance matching ($\Gamma, A(\omega) = 1 - |S_{11}|^2$), $RLC$ tank resonance ($\omega_0 = 1/\sqrt{L C}, Q, \text{BW}$), and PIN/varactor reconfigurable tuning ($f_{\text{res}}(V_{\text{bias}})$).
+     - *Slide 2:* Friis power interception ($P_{\text{intercepted}} = S_{\text{inc}} \cdot A_{\text{eff}}$), non-linear Shockley diode conduction/junction capacitance, direct conjugate matching ($Z_{\text{meta}} = Z_D^*$), and RF-to-DC efficiency / supercapacitor sizing.
+5. **Minimalist Vector Infographic Prompts:**
+   - Generated prompt suite in a consistent 2D flat vector SVG style (white background, navy/teal/gold/emerald palette) for: (1) End-to-end system overview, (2) Unit-cell field concentration, (3) Exploded 2-layer PCB with backside shielded PMU, and (4) 3-objective project block diagram.
+
+### Next Steps & Open Items
+- [ ] Integrate the finalized slide texts, formulae, and diagrams into `docs/presentations/main.tex` and recompile `main.pdf`.
+- [ ] Initialize CST Studio Suite unit cell simulation for $2.45\text{ GHz}$ absorption optimization.
+- [ ] Set up Keysight ADS Harmonic Balance workspace to extract `SMS-7630` non-linear impedance $Z_D(P_{\text{in}})$ across $-25\text{ to }0\text{ dBm}$.
+- [ ] Model the PIN / varactor diode reconfigurable frequency tuning circuit.
+- [ ] Construct preliminary LTspice PMU simulation schematic (LTC3108 cold-start vs. BQ25504 MPPT boost) driving an intermittent IoT load.
 
 
