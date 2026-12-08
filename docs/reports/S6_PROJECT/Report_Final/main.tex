@@ -1,0 +1,1447 @@
+\documentclass[12pt,a4paper]{report}
+
+% ─── Packages ───────────────────────────────────────────────
+\usepackage[
+  left=1.5in,
+  right=1.25in,
+  top=1in,
+  bottom=1.25in
+]{geometry}
+\usepackage{times}          % Times New Roman font
+\usepackage{setspace}       % Line spacing
+\usepackage{titlesec}       % Chapter/section heading formatting
+\usepackage{tocloft}        % TOC formatting
+\usepackage{graphicx}       % Images
+\usepackage{amsmath}        % Equations
+\usepackage{fancyhdr}       % Headers/footers
+\usepackage{xurl}           % Better URL line breaks
+\usepackage{hyperref}       % Hyperlinks in PDF
+\usepackage{caption}        % Figure/table captions
+\usepackage{nomencl}        % List of symbols
+\usepackage{booktabs}       % Better tables
+\usepackage{parskip}        % Paragraph spacing
+\usepackage{enumitem}       % List customisation
+\usepackage{microtype}      % Improved text justification
+
+\hypersetup{hypertexnames=false}
+\emergencystretch=2em
+
+% ─── Line Spacing ───────────────────────────────────────────
+\setstretch{1.5}
+
+% ─── Chapter Heading Format ─────────────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{14}{16}\bfseries\centering}
+  {CHAPTER \thechapter}
+  {0pt}
+  {\MakeUppercase}
+
+\titlespacing*{\chapter}{0pt}{-30pt}{20pt}
+
+\newcommand{\chapterpagegeometry}{%
+  \newgeometry{top=2in, bottom=1.25in, left=1.5in, right=1.25in}%
+}
+\newcommand{\resetgeometry}{%
+  \restoregeometry%
+}
+
+% ─── Section Heading Format ─────────────────────────────────
+\titleformat{\section}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesection}
+  {1em}
+  {\MakeUppercase}
+
+% ─── Subsection Heading Format ──────────────────────────────
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+% ─── Sub-subsection Heading Format ──────────────────────────
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{14}\bfseries\itshape}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+% ─── Equation Numbering: (chapter.number) ───────────────────
+\numberwithin{equation}{chapter}
+
+% ─── Figure & Table Numbering ───────────────────────────────
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+\captionsetup[table]{position=above, labelfont=bf}
+\captionsetup[figure]{position=below, labelfont=bf}
+
+% ─── Page Style ─────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ─── Nomenclature setup ─────────────────────────────────────
+\makenomenclature
+
+% ════════════════════════════════════════════════════════════
+\begin{document}
+
+% ─── FRONT MATTER: no page numbers ──────────────────────────
+\pagenumbering{gobble}
+
+% ════════════════════════════════════════════════════
+%  COVER / TITLE PAGE
+% ════════════════════════════════════════════════════
+\begin{titlepage}
+\begin{center}
+  \vspace*{1cm}
+  {\fontsize{14}{16}\bfseries Design of Gate Driver Circuit for GaN Semiconductor Devices\par}
+  \vspace{1cm}
+  {\large\bfseries Project Report\par}
+  \vspace{0.5cm}
+  {\itshape Submitted in partial fulfillment of the requirements
+   for the award of the degree of\par}
+  \vspace{0.3cm}
+  {\bfseries Bachelor of Technology\par}
+  {\itshape in\par}
+  {\bfseries Electrical and Electronics Engineering\par}
+  \vspace{0.8cm}
+  {\itshape by\par}
+  \vspace{0.3cm}
+
+  \begin{tabular}{ll}
+    \bfseries Adhithya Dev M P   & (\itshape Roll No.: B230627EE) \\[4pt]
+    \bfseries A Srinidhi         & (\itshape Roll No.: B230719EE) \\[4pt]
+    \bfseries Aswin R            & (\itshape Roll No.: B230851EE) \\[4pt]
+    \bfseries Aravind N R        & (\itshape Roll No.: B230194EE) \\
+  \end{tabular}
+
+  \vfill
+
+  \includegraphics[height=1.4in]{nitc-logo.png}
+
+  \vspace{0.8cm}
+  {\large Electrical Engineering Department\par}
+  {\large National Institute of Technology Calicut\par}
+  \vspace{0.3cm}
+  {\bfseries May 2026\par}
+\end{center}
+\end{titlepage}
+
+% ════════════════════════════════════════════════════
+%  CERTIFICATE PAGE
+% ════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries CERTIFICATE\par}
+\end{center}
+\vspace{1cm}
+
+\noindent This is to certify that the report entitled
+``\textbf{Design of Gate Driver Circuit for GaN Semiconductor Devices}''
+is a bonafide record of the Project done by
+\textbf{Adhithya Dev MP} (\textit{Roll No.:} \textbf{B230627EE}),
+\textbf{A Srinidhi} (\textit{Roll No.:} \textbf{B230719EE}),
+\textbf{Aswin R} (\textit{Roll No.:} \textbf{B230851EE}),
+and \textbf{Aravind N R} (\textit{Roll No.:} \textbf{B230194EE})
+under our supervision, in partial fulfillment of the requirements for
+the award of the degree of \textbf{Bachelor of Technology} in
+\textbf{Electrical and Electronics Engineering}
+from \textbf{National Institute of Technology Calicut},
+and this work has not been submitted elsewhere for the award of a degree.
+
+\vspace{2cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+  \textbf{Dr. Sandeep J}\\
+  (Guide)\\
+  \textit{Assistant Professor}\\
+  Dept. of Electrical Engineering
+\end{minipage}
+\hfill
+
+\vspace{2.5cm}
+
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \textbf{Professor \& Head}\\
+  \textit{Dept. of Electrical Engineering}
+\end{minipage}
+
+\vspace{1.5cm}
+
+\noindent\textit{Place}: Calicut\\
+\textit{Date}\phantom{e}: 4 May 2026
+
+\vspace{1.5cm}
+\begin{center}
+  [Department Seal]
+\end{center}
+
+% ════════════════════════════════════════════════════
+%  ACKNOWLEDGEMENT
+% ════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries ACKNOWLEDGEMENT\par}
+\end{center}
+\vspace{0.5cm}
+
+I would like to express my sincere gratitude to my project guide, Dr. Sandeep J, for his invaluable guidance, constant encouragement, and technical insights throughout the design of the gate driver circuit for GaN semiconductor devices. His mentorship was instrumental in navigating the complexities of GaN FET characteristics and RLC loop modeling. I am also deeply thankful to Dr. Jagadanand, Head of Department, for providing the necessary academic leadership and institutional resources required to carry out this project effectively.
+
+Special thanks are extended to the laboratory staff for their technical assistance and for facilitating a conducive environment for our simulation and design work. Their support in managing the lab facilities was vital to the steady progression of our research.
+
+\vspace{2cm}
+\hfill
+\begin{minipage}[t]{0.4\textwidth}
+  Adhithya Dev MP\\
+  A Srinidhi\\
+  Aswin R\\
+  Aravind N R
+\end{minipage}
+
+% ════════════════════════════════════════════════════
+%  ABSTRACT
+% ════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries ABSTRACT\par}
+\end{center}
+\vspace{0.5cm}
+
+This study examines the essential design limitations and performance
+compromises inherent in gate drive circuits tailored for Gallium Nitride
+Enhancement-mode High Electron Mobility Transistors (GaN E-HEMTs).
+Although GaN devices exhibit a more favourable figure-of-merit (FOM) and
+reduced gate charge compared to conventional silicon MOSFETs, their
+stringent gate voltage thresholds and rapid switching capabilities make them
+particularly vulnerable to parasitic phenomena.
+
+LTspice simulations based on the EPC2001C virtual model are used to analyse
+key failure modes, including destructive gate overvoltage, Miller-effect-induced
+shoot-through, and the impact of parasitic inductance in the gate and power
+loops. The gate drive loop is modelled as a second-order RLC system, and
+simulation results confirm that the near-critically damped region
+($R_G \approx 2$--4\,$\Omega$) represents the optimal design window for the
+EPC2001C — providing the fastest overshoot-free rising edge without the
+excessive switching losses of over-damped configurations. High $dV/dt$
+transitions ($\approx$4\,V/ns) are shown to induce Miller displacement current
+spikes of up to $-110$\,mA, motivating the adoption of an asymmetric drive
+topology (10\,$\Omega$ turn-on, 2\,$\Omega$/BAT54W turn-off) to constrain
+$V_{GS}$ within the safe operating area while enabling rapid gate discharge.
+
+A discrete BJT totem-pole output stage is designed and validated through a
+double-pulse test (DPT) at 48\,V and 25\,A. The final driver provides a
+robust gate swing of 0--4.8\,V and correctly replicates the theoretical
+inductor current ramp rate of 24\,A/\textmu s. Power loop parasitic
+inductances of 50\,pH produce an 11\% drain voltage overshoot
+($\approx$53\,V) at turn-off, with transients settling within 120--150\,ns.
+These results provide concrete design guidelines for gate resistance selection,
+asymmetric drive path implementation, and power loop inductance minimisation
+in GaN-based power converter designs.
+
+% ════════════════════════════════════════════════════
+%  PRELIMINARY PAGES — roman page numbers
+% ════════════════════════════════════════════════════
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ── Table of Contents ───────────────────────────────────────
+\renewcommand{\contentsname}{\centering CONTENTS}
+\tableofcontents
+
+% ── List of Abbreviations ───────────────────────────────────
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries LIST OF ABBREVIATIONS\par}
+\end{center}
+\vspace{0.5cm}
+\begin{tabbing}
+  XXXXXXXXXX \= \kill
+  BJT   \> Bipolar Junction Transistor                 \\
+  CGD   \> Gate-to-Drain Capacitance                  \\
+  CGS   \> Gate-to-Source Capacitance                 \\
+  DPT   \> Double Pulse Test                          \\
+  EMI   \> Electromagnetic Interference               \\
+  FET   \> Field Effect Transistor                    \\
+  FOM   \> Figure of Merit                            \\
+  GaN   \> Gallium Nitride                            \\
+  HEMT  \> High Electron Mobility Transistor          \\
+  IGBT  \> Insulated Gate Bipolar Transistor          \\
+  MOSFET \> Metal-Oxide-Semiconductor Field-Effect Transistor \\
+  PCB   \> Printed Circuit Board                      \\
+  PWM   \> Pulse Width Modulation                     \\
+  RLC   \> Resistor-Inductor-Capacitor                \\
+  Si    \> Silicon                                    \\
+  % TODO: Add any additional abbreviations alphabetically
+\end{tabbing}
+
+% ── List of Symbols ─────────────────────────────────────────
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries LIST OF SYMBOLS\par}
+\end{center}
+\vspace{0.5cm}
+\begin{tabbing}
+  XXXXXXXX \= \kill
+  % ── Greek lowercase ──────────────────────────────────────
+  $\zeta$       \> Damping coefficient (dimensionless)     \\
+  $\omega_0$    \> Natural frequency (rad/s)               \\
+  % ── English lowercase ────────────────────────────────────
+  $C$           \> Capacitance (F)                         \\
+  $i_{DG}$      \> Displacement current through $C_{GD}$ (A) \\
+  $L$           \> Inductance (H)                          \\
+  $R$           \> Resistance ($\Omega$)                   \\
+  $t$           \> Time (s)                                \\
+  % ── English uppercase ────────────────────────────────────
+  $E_{\mathrm{off}}$ \> Turn-off switching energy loss (J) \\
+  $E_{\mathrm{on}}$  \> Turn-on switching energy loss (J)  \\
+  $I_D$         \> Drain current (A)                       \\
+  $I_G$         \> Gate current (A)                        \\
+  $I_L$         \> Inductor current (A)                    \\
+  $Q_G$         \> Gate charge (C)                         \\
+  $R_{DS,\mathrm{ON}}$ \> On-state drain-to-source resistance ($\Omega$) \\
+  $R_G$         \> Gate resistance ($\Omega$)              \\
+  $V_{DS}$      \> Drain-to-source voltage (V)             \\
+  $V_{GS}$      \> Gate-to-source voltage (V)              \\
+  $V_{th}$      \> Threshold voltage (V)                   \\
+  % TODO: Add further symbols as required
+\end{tabbing}
+
+\noindent\textbf{Subscripts and Superscripts}
+\begin{tabbing}
+  XXXXXXXX \= \kill
+  $X_{\mathrm{off}}$  \> Quantity $X$ evaluated at turn-off \\
+  $X_{\mathrm{on}}$   \> Quantity $X$ evaluated at turn-on  \\
+\end{tabbing}
+
+% ── List of Figures ─────────────────────────────────────────
+\newpage
+\renewcommand{\listfigurename}{\centering LIST OF FIGURES}
+\listoffigures
+
+% ── List of Tables ──────────────────────────────────────────
+\newpage
+\renewcommand{\listtablename}{\centering LIST OF TABLES}
+\listoftables
+
+% ════════════════════════════════════════════════════
+%  MAIN MATTER — Arabic page numbers
+% ════════════════════════════════════════════════════
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ════════════════════════════════════════════════════
+%  CHAPTER 1: INTRODUCTION
+% ════════════════════════════════════════════════════
+\chapter{INTRODUCTION}
+
+\section{BACKGROUND}
+
+Gallium Nitride (GaN) semiconductor devices are electronic components —
+primarily transistors and diodes — built using gallium nitride as the
+semiconductor material in place of conventional silicon. GaN possesses a wide
+bandgap of approximately 3.4\,eV compared to silicon's 1.1\,eV, which allows
+it to withstand roughly ten times the electric field before breakdown. This
+material advantage translates directly into smaller device geometries, lower
+parasitic capacitance, reduced on-state resistance ($R_{DS,\mathrm{ON}}$), and
+significantly faster switching speeds. As a result, the typical GaN power
+transistor outperforms most silicon MOSFETs and IGBTs at comparable voltage
+ratings~\cite{rohm2024}.
+
+The superior switching performance of GaN devices makes them particularly
+attractive for high-frequency power conversion. Power conversion at hundreds
+of kilohertz to several megahertz — territory where silicon incurs prohibitive
+switching losses — becomes feasible with GaN. Additional advantages include
+higher thermal resilience, as GaN tolerates elevated junction temperatures, and
+greater power density, enabling more compact converter designs with smaller
+heat sinks~\cite{niu2018}.
+
+\section{OUTLINE OF THE REPORT}
+
+Chapter~2 reviews the relevant literature on GaN device characteristics, gate
+driver requirements, and existing design approaches. Chapter~3 develops the
+theoretical framework, covering gate voltage constraints, the second-order RLC
+model of the gate drive loop, and the Miller effect mechanism. Chapter~4
+describes the simulation methodology and circuit configurations used in
+LTspice, the final gate driver circuit design incorporating the discrete BJT
+totem-pole stage, and the PCB layout strategy. Chapter~5 presents and discusses
+the simulation results for second-order system response, Miller effect,
+the preliminary double-pulse test, and the final design double-pulse test.
+Chapter~6 summarises the conclusions and identifies the scope for future work.
+
+% ════════════════════════════════════════════════════
+%  CHAPTER 2: REVIEW OF LITERATURE
+% ════════════════════════════════════════════════════
+\chapter{REVIEW OF LITERATURE}
+
+\section{GaN DEVICE CHARACTERISTICS AND FIGURE OF MERIT}
+
+The figure of merit (FOM) for a power transistor is commonly defined as the
+product of on-state resistance and total gate charge:
+\begin{equation}
+  \mathrm{FOM} = R_{DS,\mathrm{ON}} \times Q_G
+  \label{eq:fom}
+\end{equation}
+For the EPC2001C GaN FET, this evaluates to 45\,m$\Omega\cdot$nC. Comparable
+silicon MOSFETs are in the range of 179--233\,m$\Omega\cdot$nC~\cite{epc2001c}.
+This order-of-magnitude difference in gate charge is the principal reason GaN
+devices can switch faster and operate efficiently at higher frequencies.
+
+\section{GATE DRIVER DESIGN FOR GaN DEVICES}
+
+Niu et al.~\cite{niu2018} identify several key design considerations specific
+to GaN HEMT gate drivers. The narrow allowable $V_{GS}$ range (0--6\,V for
+enhancement-mode devices) stands in sharp contrast to silicon MOSFETs, which
+tolerate $\pm$20\,V at the gate. The low threshold voltage of GaN FETs
+(0.7--2.5\,V) makes the device highly sensitive to any gate-loop ringing or
+Miller-induced transients, raising the risk of unintended conduction events.
+Niu et al. recommend the use of separate turn-on and turn-off resistors with
+an asymmetric discharge path through a Schottky diode to achieve fast turn-off
+without compromising turn-on stability.
+
+% TODO: Expand with additional references and discussion once final
+% literature survey is complete. Include findings from Fu et al. (2023)
+% if used in the final report.
+
+\subsection{Parasitic Inductance in Gate and Power Loops}
+
+Gate loop inductance, even at the 1\,nH level present in PCB traces, forms an
+LCR resonant network with the device's input capacitance ($C_{GS}$). This
+network can sustain oscillations that push $V_{GS}$ above the device's
+absolute maximum rating. Minimising inductance through tight PCB layout,
+short gate trace routing, and careful component placement is therefore not
+optional but a primary design constraint~\cite{niu2018}.
+
+% TODO: Add subsections covering 
+% ════════════════════════════════════════════════════
+%  CHAPTER 3: THEORY
+% ════════════════════════════════════════════════════
+\section{GAP DEFINED
+}
+These are the gaps your project is trying to address.
+Say them confidently as limitations in existing GaN gate driving approaches.
+Conventional silicon-based gate drivers are not suitable for high-speed GaN switching applications.
+GaN devices have a very narrow safe gate voltage range, making them sensitive to overshoot and ringing.
+High switching speed in GaN devices produces large \textit{dV/dt} and \textit{dI/dt}, increasing transient effects.
+Existing designs often neglect parasitic inductance and capacitance present in the gate loop.
+The gate driver behaves as a second-order RLC system, which can lead to oscillations if not properly damped.
+Miller-effect-induced current through \textit{Cgd} can cause false turn-on and shoot-through.
+Selecting gate resistance involves a trade-off between fast switching and stable operation.
+There is a need for an optimized asymmetric gate driver capable of minimizing ringing, overshoot, and switching losses while maintaining high-speed performance
+\section{PROBLEM DEFINITION}
+
+Despite the performance advantages of GaN FETs, their integration into power
+electronic circuits demands purpose-built gate driver circuits that differ
+substantially from those used with silicon devices. Unlike silicon MOSFETs,
+GaN FETs impose strict gate voltage constraints: the gate-to-source voltage
+($V_{GS}$) must remain within a narrow window of 0\,V to 6\,V, with a
+recommended drive level of 4.5--5.5\,V. Even small voltage overshoots can
+permanently damage the device.
+
+Further complications arise from the absence of an intrinsic body diode in
+GaN devices, the low threshold voltage ($V_{th}$ as low as 1--2\,V) which
+increases susceptibility to parasitic turn-on, and the extremely fast
+switching transients (dV/dt up to 100\,V/ns or more) that couple displacement
+current through the Miller capacitance ($C_{GD}$). These factors collectively
+demand careful gate loop design, precise damping, and low-inductance PCB
+layout to ensure reliable and efficient operation.
+
+\section{OBJECTIVES}
+
+The objectives of this project are:
+\begin{enumerate}
+  \item To arrive at a preliminary design for a gate driver circuit suitable
+        for the EPC2001C GaN E-HEMT.
+  \item To simulate the circuit using LTspice, accounting for non-ideal
+        conditions such as parasitic inductance and Miller capacitance coupling.
+  \item To derive the necessary design guidelines from the simulations to
+        arrive at a final, optimised circuit design.
+\end{enumerate}
+
+% TODO: Add subsections covering bootstrap gate driver ICs, isolated
+% driver topologies, and dead-time control strategies as the literature
+% survey develops.
+
+% ════════════════════════════════════════════════════
+%  CHAPTER 3: THEORY
+% ════════════════════════════════════════════════════
+\chapter{THEORETICAL FRAMEWORK }
+
+\section{GATE VOLTAGE CONSTRAINTS}
+
+The maximum allowable $V_{GS}$ for GaN FETs is 6\,V, with the manufacturer's
+recommended drive voltage in the range of 4.5--5.5\,V. The threshold voltage
+$V_{th}$ lies between 0.7\,V and 2.5\,V. This narrow operating window is in
+stark contrast to silicon MOSFETs, which tolerate gate voltages of $\pm$20\,V
+and have thresholds typically between 2\,V and 4\,V. Any overshoot beyond
+6\,V, however brief, risks permanent gate oxide degradation.
+
+\section{SECOND-ORDER GATE DRIVE RESPONSE}
+
+The gate driver loop can be modelled as a series RLC circuit, where $R$ is the
+gate resistance ($R_G$), $L$ is the parasitic inductance of the gate loop, and
+$C$ is the input capacitance $C_{GS}$ of the device. The transfer function
+from the driver output voltage $U(s)$ to the gate voltage $V_{GS}(s)$ is:
+
+\begin{equation}
+  \frac{V_{GS}(s)}{U(s)} = \frac{\omega_0^2}{s^2 + 2\zeta\omega_0 s + \omega_0^2}
+  \label{eq:tf}
+\end{equation}
+
+where the natural frequency and damping coefficient are given by:
+
+\begin{equation}
+  \omega_0 = \frac{1}{\sqrt{LC}}, \qquad
+  \zeta = \frac{R}{2}\sqrt{\frac{C}{L}}
+  \label{eq:damping}
+\end{equation}
+
+Critical damping ($\zeta \geq 1$) is required to prevent gate voltage
+overshoot. Substituting $\zeta = 1$ into Eq.~\eqref{eq:damping} yields the
+minimum gate resistance constraint:
+
+\begin{equation}
+  R_G \geq \sqrt{\frac{4L}{C}}
+  \label{eq:rg_constraint}
+\end{equation}
+
+Because $L$ must be minimised to maximise switching speed, the practical design
+approach is to first reduce parasitic inductance through PCB layout, then
+select $R_G$ to satisfy Eq.~\eqref{eq:rg_constraint} for the resulting $L$ and
+known $C_{GS}$.
+
+\section{MILLER EFFECT AND SHOOT-THROUGH}
+
+During high-side turn-on, the drain-to-source voltage $V_{DS}$ of the
+complementary low-side FET rises rapidly. This fast $dV_{DS}/dt$ couples
+displacement current through the gate-to-drain capacitance $C_{GD}$ into the
+low-side gate node:
+
+\begin{equation}
+  i_{DG} = C_{GD} \cdot \frac{dv_{DG}}{dt}
+  \label{eq:miller}
+\end{equation}
+
+If this current is not adequately sunk, $V_{GS}$ of the off-state low-side
+FET is pushed toward — or past — the threshold voltage, causing a false
+turn-on event. In a half-bridge configuration this results in a
+shoot-through condition, connecting the supply rail directly to ground through
+both FETs simultaneously. Given the low $V_{th}$ of GaN devices
+(0.7--2.5\,V), even modest Miller-induced currents represent a credible risk.
+A low-impedance turn-off path, implemented via a Schottky diode and a small
+pull-down resistor (0.6\,$\Omega$), is the primary mitigation strategy.
+
+% TODO: Add section on dead-time requirements and third-quadrant
+% (reverse conduction) behaviour of GaN FETs once this is covered
+% in the design phase.
+
+% ════════════════════════════════════════════════════
+%  CHAPTER 4: SIMULATION METHODOLOGY
+% ════════════════════════════════════════════════════
+\chapter{SIMULATION METHODOLOGY}
+
+\section{SIMULATION TOOL AND DEVICE MODEL}
+
+All simulations were carried out in LTspice using the virtual EPC2001C model
+provided by Efficient Power Conversion Corporation. The EPC2001C is a 100\,V,
+25\,A enhancement-mode GaN FET with an $R_{DS,\mathrm{ON}}$ of 7\,m$\Omega$
+and a figure-of-merit of 45\,m$\Omega\cdot$nC~\cite{epc2001c}.
+
+\section{SECOND-ORDER SYSTEM RESPONSE SIMULATION}
+
+To characterise gate drive damping, a simple series circuit was constructed
+comprising a pulse voltage source, a gate resistance $R_G$ (swept from
+100\,m$\Omega$ to 10\,$\Omega$), a parasitic inductance $L_1 = 1$\,nH, and
+the virtual EPC2001C (Fig.~\ref{fig:rg_schematic}). The pulse source was configured as
+\texttt{PULSE(0 5 50n 0 0 950n 1u)}, driving the gate to 5\,V to match the
+recommended $V_{GS}$ drive level.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{fig_rg_schematic}
+  \caption[Second-order gate drive test circuit schematic.]{Second-order gate drive test circuit. The gate resistance $R_G$
+           (labelled \texttt{\{Rg\}}) is swept over the list
+           0.1, 0.5, 1, 2, 4, 5, 6, 7, 8, 10\,$\Omega$ via the
+           \texttt{.step param} directive. A 1\,nH parasitic inductance $L_1$
+           models the gate loop trace inductance. The pulse source drives
+           $V_{GS}$ from 0\,V to 5\,V with a 50\,ns delay and 950\,ns
+           pulse width (\texttt{PULSE(0 5 50n 0 0 950n 1u)}).}
+  \label{fig:rg_schematic}
+\end{figure}
+
+\section{MILLER EFFECT SIMULATION}
+
+A half-bridge configuration was used to investigate Miller-induced gate
+current (Fig.~\ref{fig:miller_schematic}). The circuit included a 1N5819 Schottky diode ($D_1$) in the turn-off
+path with a 0.6\,$\Omega$ pull-down resistor ($R_3$), a 1\,$\Omega$ turn-on
+resistor ($R_2$), a 1\,nH parasitic inductance ($L_2$), and the virtual
+EPC2001C. The drain was driven by a pulse source
+\texttt{PULSE(0 48 5n 5n 5n 50n 100n)} with a 1\,m$\Omega$ series resistance.
+The turn-on resistor $R_1$ was stepped through values of 1\,$\Omega$, 5\,$\Omega$,
+and 10\,$\Omega$ to observe the effect on gate current ringing.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_miller_schematic}
+  \caption[Miller effect simulation schematic.]{Miller effect simulation schematic. The asymmetric gate drive
+           comprises a 0.6\,$\Omega$ pull-down resistor ($R_3$) in series
+           with a 1N5819 Schottky diode ($D_1$) for fast turn-off, and a
+           1\,$\Omega$ series gate resistor ($R_2$) for turn-on. The
+           turn-on path resistance $R_1$ (labelled \texttt{\{R1\}}) is
+           stepped over 1, 5, and 10\,$\Omega$. A 1\,nH parasitic
+           inductance $L_2$ is included in the gate loop. The drain is
+           excited by a 48\,V pulse source
+           (\texttt{PULSE(0 48 5n 5n 5n 50n 100n)},
+           $R_{\mathrm{ser}} = 1$\,m$\Omega$).}
+  \label{fig:miller_schematic}
+\end{figure}
+
+% ════════════════════════════════════════════════════
+%  SECTION 4.4: FINAL GATE DRIVER CIRCUIT DESIGN
+% ════════════════════════════════════════════════════
+\section{FINAL GATE DRIVER CIRCUIT DESIGN}
+\label{sec:final_design}
+
+\subsection{Overview}
+
+The lessons drawn from the second-order damping analysis, the Miller effect
+simulation, and iterative DPT runs converge on a single practical architecture:
+a discrete BJT-based totem-pole output stage that interfaces the logic-level
+PWM source with the GaN FET gate. This configuration was adopted as the final
+design because it resolves the two central constraints simultaneously —
+providing sufficient peak gate current for fast, controlled turn-on while
+maintaining a low-impedance pull-down path for rapid, Miller-immune turn-off.
+
+\subsection{Totem-Pole Driver Stage}
+
+A complementary NPN/PNP BJT pair forms the totem-pole output. During turn-on,
+the NPN transistor sources current from the positive rail through the turn-on
+resistor into the gate; during turn-off, the PNP transistor sinks gate charge
+through the BAT54W Schottky diode bypass and the separate turn-off resistor
+directly to the source reference. This two-transistor arrangement eliminates
+the limited current drive of a single logic gate and provides the
+low-impedance discharge path required to prevent Miller-induced false turn-on
+in the complementary device.
+
+The PWM input signal — which operates at logic voltage levels — drives the
+base network of the totem-pole pair. Base resistors are sized to ensure both
+BJTs switch cleanly within the gate transition window without cross-conduction.
+The totem-pole output connects to the gate node through the asymmetric
+resistor-diode network: a 10\,$\Omega$ resistor in the charging path to
+satisfy the critical damping constraint derived in
+Eq.~\eqref{eq:rg_constraint}, and a 2\,$\Omega$ resistor in series with the
+BAT54W bypass diode in the discharging path to provide fast, well-damped
+turn-off.
+
+\subsection{Gate Drive Component Selection}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Final gate driver circuit component summary.}
+  \label{tab:final_design}
+  \begin{tabular}{llc}
+    \toprule
+    Component & Description & Value / Part \\
+    \midrule
+    $Q_1$ (NPN)   & Turn-on totem-pole BJT     & 2N2222 \\
+    $Q_2$ (PNP)   & Turn-off totem-pole BJT    & 2N2097 \\
+    $R_{\mathrm{on}}$  & Turn-on gate resistor & 10\,$\Omega$ \\
+    $R_{\mathrm{off}}$ & Turn-off gate resistor & 2\,$\Omega$ \\
+    $D_{\mathrm{off}}$ & Turn-off bypass diode  & BAT54 Schottky \\
+    $C_{\mathrm{bypass}}$ & Gate drive supply bypass & 1nF \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TODO: Populate BJT part numbers and bypass capacitor value once
+% component selection is finalised.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_final_schematic}
+  \caption[Final gate driver circuit schematic (BJT totem-pole).]{Final gate driver circuit schematic incorporating the discrete
+           BJT totem-pole stage, asymmetric turn-on/turn-off resistor network
+           ($R_{\mathrm{on}} = 10\,\Omega$, $R_{\mathrm{off}} = 2\,\Omega$),
+           and BAT54W Schottky bypass diode. The totem-pole output
+           interfaces a logic-level PWM signal with the EPC2001C GaN FET.}
+  \label{fig:final_schematic}
+\end{figure}
+
+% TODO: Add fig_final_schematic.png (LTspice schematic of the final BJT
+% totem-pole circuit) to the project directory.
+
+\subsection{Design Rationale}
+
+The selection of a discrete BJT totem-pole over an integrated gate driver IC
+was motivated by the following considerations. First, the EPC2001C gate voltage
+window (0--6\,V) is narrower than the supply rails typically available to IC
+drivers, requiring careful level-shifting that is straightforward to implement
+discretely. Second, the separate control of turn-on and turn-off slew rates —
+critical for balancing EMI against switching loss — is more directly
+configurable with discrete components. Third, the BJT stage allows the
+Kelvin source connection strategy described in Section~\ref{sec:pcb_layout} to be implemented
+without the additional common-mode impedance that an IC driver's ground pin
+would introduce.
+
+The resistor, capacitor, and diode configuration in the totem-pole driver balances high-speed switching with device protection for GaN FETs. The input speed-up network, consisting of R5 and C2, enables rapid switching of the inverter stage (Q3) by providing a low-impedance path for charge injection, while the Baker clamp diode (D4) prevents deep saturation and eliminates delay-inducing storage time. To manage the gate-source voltage ($V_{GS}$), an asymmetric path is used: a 10\,$\Omega$ resistor moderates turn-on to control EMI and prevent overshoot, while a Schottky diode in the turn-off path bypasses this resistance to provide a low-impedance 2\,$\Omega$ discharge. This configuration keeps the FET off during fast drain-voltage rises by suppressing Miller-induced transients and maintains near-critical damping ($\zeta \approx 1$) in the gate RLC loop.
+
+The final design retains the 50\,pH parasitic inductance elements in the
+power loop (modelling PCB trace inductance) and 1\,nH gate loop inductance
+(modelling gate trace and package inductance), as these are irreducible
+minimums for a well-optimised PCB layout. The impact of this residual
+inductance on switching waveforms is characterised in
+Section~\ref{sec:dpt_configs} and the results are presented in
+Section~\ref{sec:final_dpt_results}.
+
+% ════════════════════════════════════════════════════
+%  SECTION 4.5: DOUBLE PULSE TEST CONFIGURATIONS
+% ════════════════════════════════════════════════════
+\section{DOUBLE PULSE TEST CONFIGURATIONS}
+\label{sec:dpt_configs}
+
+Two double-pulse test (DPT) configurations were simulated over the course of
+this work to characterise hard-switching behaviour and track the improvement
+achieved by the final design. Both configurations use the same half-bridge
+topology with identical power-stage and load parameters — 48\,V supply,
+2\,\textmu H inductor, 100\,\textmu F bus capacitor, and virtual EPC2001C
+devices — so that any differences in switching waveforms can be attributed
+solely to the gate driver design. The configurations differ in driver
+architecture, gate resistance values, turn-off diode selection, and power
+loop parasitic modelling. A side-by-side parameter comparison is given in
+Table~\ref{tab:dpt_comparison}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of revised and final design DPT circuit parameters.}
+  \label{tab:dpt_comparison}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcc}
+    \toprule
+    Parameter & Revised Design & Final Design \\
+    \midrule
+    Supply voltage $V_d$                   & 48\,V           & 48\,V \\
+    Load inductor $L$                      & 2\,\textmu H    & 2\,\textmu H \\
+    DC-link capacitor $C_1$                & 100\,\textmu F  & 100\,\textmu F \\
+    Driver architecture                    & Resistor-diode  & BJT totem-pole \\
+    Turn-on gate resistor $R_{\mathrm{on}}$ & 10\,$\Omega$   & 10\,$\Omega$ \\
+    Turn-off gate resistor $R_{\mathrm{off}}$ & 2\,$\Omega$ & 2\,$\Omega$ \\
+    Turn-off bypass diode                  & BAT54 Schottky  & BAT54 Schottky \\
+    Gate loop inductance                   & 1\,nH           & 1\,nH \\
+    Drain parasitic inductance             & 50\,pH          & 50\,pH \\
+    Source parasitic inductance            & 50\,pH          & 50\,pH \\
+    GaN FET model                          & Virtual\_EPC2001C & Virtual\_EPC2001C \\
+    PWL pulse sequence                     & \multicolumn{2}{c}{\texttt{PWL(0 0 10n 0 20n 5 1020n 5 1030n 0 1230n 0 1240n 5 1440n 5 1450n 0)}} \\
+    Solver method                          & \texttt{gear}   & \texttt{gear} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+The PWL gate pulse is identical in both cases: Pulse~1 runs from 20\,ns to
+1.020\,\textmu s ($\approx$1\,\textmu s duration) to build inductor current,
+a 210\,ns dead-time gap follows (1.030--1.240\,\textmu s), and Pulse~2
+(1.240--1.450\,\textmu s) performs the hard-switching test against the
+pre-charged inductor current. Solver settings of \texttt{method=gear},
+\texttt{gmin=1e-10}, and \texttt{cshunt=10f} were applied in both simulations.
+Switching losses were evaluated by integrating the instantaneous power
+$p(t) = V_{DS}(t) \cdot I_D(t) + V_{GS}(t) \cdot I_G(t)$ over each
+switching transition.
+
+\subsection{Revised Design DPT Configuration}
+
+The revised design uses a direct resistor-diode gate driver, with no active
+current-amplification stage between the PWM source and the GaN gate. The
+turn-on path consists solely of the 10\,$\Omega$ gate resistor $R_{\mathrm{on}}$
+in series with the gate node. The turn-off path bypasses $R_{\mathrm{on}}$
+through a BAT54 Schottky diode in series with the 2\,$\Omega$ turn-off
+resistor $R_{\mathrm{off}}$, providing fast gate discharge while the charging
+path remains controlled by the full 10\,$\Omega$ impedance.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_dpt_schematic}
+  \caption[Revised design DPT schematic (resistor-diode gate driver).]{Revised design DPT schematic: half-bridge with virtual EPC2001C
+           devices and direct resistor-diode asymmetric gate drivers
+           ($R_{\mathrm{on}} = 10\,\Omega$, $R_{\mathrm{off}} = 2\,\Omega$,
+           BAT54 Schottky), 50\,pH power loop parasitics, 2\,\textmu H
+           inductor, 100\,\textmu F capacitor, 48\,V supply.}
+  \label{fig:dpt_schematic}
+\end{figure}
+
+The parasitic elements included are: 1\,nH gate loop inductance ($L_3$,
+$L_5$), 50\,pH drain inductance ($L_4$), and 50\,pH source inductances
+($L_6$, $L_7$). The EPC2001C VDMOS model parameters are:
+$R_{\mathrm{on}} = 5.6$\,m$\Omega$, $V_{to} = 1.4$\,V, $K_p = 100$,
+$C_{GS} = 760$\,pF, $C_{GD,\mathrm{max}} = 15$\,pF,
+$C_{GD,\mathrm{min}} = 10$\,pF, $C_{jo} = 420$\,pF.
+
+The principal limitation of this configuration is the drive current available
+at the gate node. Without a buffering stage, the peak gate current is
+constrained by the PWM source impedance combined with $R_{\mathrm{on}}$,
+which can limit turn-on speed under high $C_{GS}$ loading conditions.
+The switching waveform results for this configuration are presented in
+Section~5.3.
+
+\subsection{Final Design DPT Configuration}
+
+The final design inserts the discrete BJT totem-pole stage (described in
+Section~\ref{sec:final_design}) between the PWM source and the gate network.
+The NPN transistor actively sources gate charge during turn-on, and the PNP
+transistor actively sinks gate charge during turn-off, independently of the
+PWM source impedance. The gate resistance values and bypass diode are retained
+at the same values as the revised design ($R_{\mathrm{on}} = 10\,\Omega$,
+$R_{\mathrm{off}} = 2\,\Omega$, BAT54W) to ensure any waveform differences
+between the two configurations are attributable to the BJT buffering stage
+alone rather than changes in passive component values.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{54.png}
+  \caption[Final design DPT schematic (BJT totem-pole gate driver).]{Final design DPT schematic: identical power stage and load to the
+           revised design, with the gate driver upgraded to a discrete BJT
+           totem-pole stage ($R_{\mathrm{on}} = 10\,\Omega$,
+           $R_{\mathrm{off}} = 2\,\Omega$, BAT54W Schottky). All parasitic
+           elements and solver settings are unchanged.}
+  \label{fig:final_dpt_schematic}
+\end{figure}
+
+% TODO: Add fig_final_schematic.png — the LTspice schematic of the final
+% BJT totem-pole DPT circuit — to the project directory.
+
+The power loop parasitics, load components, PWL pulse sequence, and solver
+settings are identical to the revised design (Table~\ref{tab:dpt_comparison}),
+ensuring a controlled comparison. The key expected improvement is in gate
+drive strength: the totem-pole BJTs can source and sink substantially higher
+peak currents than the resistor-diode stage alone, which should reduce the
+turn-on transition time without requiring a reduction in $R_{\mathrm{on}}$.
+The switching waveform results and a direct comparison of performance metrics
+for this configuration are presented in Section~5.4.
+
+
+% ————————————————————————————————————————————————————————————
+%  SECTION 4.6: PCB LAYOUT AND OPTIMISATION
+% ————————————————————————————————————————————————————————————
+\section{PCB LAYOUT AND OPTIMISATION}
+\label{sec:pcb_layout}
+
+Several PCB-level optimisations were implemented to minimise parasitic effects in the GaN HEMT gate drive circuit. A 4-layer stackup was adopted, with a dedicated solid GND plane on \texttt{In1.Cu} providing a low-inductance return path directly beneath all signal traces. This ensures that the loop area for high-frequency return currents is minimised, reducing magnetic field emissions and susceptibility.
+
+To mitigate the Miller effect and ensure stable switching, the gate drive path utilizes split turn-on and turn-off resistors with a BAT54W Schottky bypass diode. This configuration allows independent control of charging and discharging slew rates, satisfying the conflicting requirements of critical damping ($\zeta \geq 1$) during turn-on and rapid, low-impedance discharge during turn-off to prevent Miller-induced false turn-on.
+
+The gate trace was constrained to a $0.2$\,mm width and a maximum length of $8$\,mm, with a $0.3$\,mm clearance from the high $dV/dt$ switch node. This physical constraint keeps the gate loop inductance close to the $1$\,nH value modelled in the LTspice simulations. Common source inductance—the most critical parasitic in the double-pulse test cell—was addressed by routing two physically separate traces from the EPC2001C source pad:
+\begin{enumerate}
+    \item A wide $0.5$\,mm \textbf{power return} path through dedicated parallel vias directly to the GND plane.
+    \item A narrow $0.15$\,mm \textbf{Kelvin return} carrying only gate drive current through its own isolated via.
+\end{enumerate}
+This Kelvin connection effectively eliminates the shared inductance between the power and gate loops, preventing the large $dI/dt$ of the power loop from inducing transient voltages in the gate circuit.
+
+The bus capacitor $C_1$ was placed within $5$\,mm of the drain pad on the bottom copper layer to minimise the drain power loop area, corresponding to $L_7$ in the SPICE model. Three net classes—\texttt{POWER}, \texttt{GATE}, and \texttt{KELVIN}—were defined with enforced track widths and via sizes to ensure layout consistency. Finally, GND copper pours on \texttt{F.Cu} were stitched to the inner GND plane with vias every $3$\,mm to prevent resonant ground plane slots at megahertz switching frequencies.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_pcb_layout.png}
+  \caption{Preliminary PCB Layout}
+  \label{fig:PCB_Layout}
+\end{figure}
+
+% ════════════════════════════════════════════════════
+%  CHAPTER 5: RESULTS AND DISCUSSION
+% ════════════════════════════════════════════════════
+\chapter{RESULTS AND DISCUSSION}
+
+\section{SECOND-ORDER SYSTEM RESPONSE}
+
+\subsection{Impact of Gate Resistance on Damping}
+
+The simulation confirms that the gate drive circuit behaves as a second-order
+RLC system, consistent with the transfer function derived in
+Eq.~\eqref{eq:tf}. The $V_{GS}$ waveforms for all ten $R_G$ steps are shown
+in Fig.~\ref{fig:rg_waveforms}. All traces settle to a steady-state of
+approximately 4.82\,V, slightly below the 5\,V drive voltage due to the
+resistive divider formed between $R_G$ and the device's input impedance at
+DC. Three behavioural regimes are clearly identified:
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_5.1.png}
+  \caption[$V_{GS}$ transient response for swept $R_G$ values.]{Gate voltage V(n006) transient response for $R_G$ stepped over
+           100\,m$\Omega$, 500\,m$\Omega$, 1, 2, 4, 5, 6, 7, 8,
+           and 10\,$\Omega$ (10 traces). Under-damped traces
+           ($R_G \leq 1\,\Omega$) exhibit peak overshoots of 5.2--5.5\,V
+           with decaying ringing; near-critically damped traces
+           ($R_G \approx 2$--4\,$\Omega$) reach steady-state
+           ($\approx$4.82\,V) monotonically in the shortest time;
+           over-damped traces ($R_G \geq 5\,\Omega$) show slower,
+           ringing-free rising edges.}
+  \label{fig:rg_waveforms}
+\end{figure}
+
+\subsubsection{Under-damped Region ($R_G \leq 1\,\Omega$)}
+
+At $R_G = 100$\,m$\Omega$ and 500\,m$\Omega$, the system is strongly
+under-damped. The gate voltage peaks at approximately 5.4--5.5\,V within
+the first 4--6\,ns, then rings with decaying oscillations that take over
+20\,ns to settle. At $R_G = 1\,\Omega$ the overshoot is reduced to roughly
+5.2\,V with one or two visible oscillation cycles before settling. Although
+none of these peaks exceed the 6\,V absolute maximum in this simulation,
+the margin is narrow: only 400--600\,mV separates the overshoot peak from
+the damage threshold. Any additional parasitic inductance above 1\,nH — easily
+encountered on a real PCB — or a higher drive voltage would push the peak
+over 6\,V and risk permanent device damage.
+
+\subsubsection{Near-Critically Damped Region ($R_G \approx 2$--4\,$\Omega$)}
+
+At $R_G = 2\,\Omega$ and $R_G = 4\,\Omega$ the response is near-critically
+damped. The gate voltage rises monotonically to the steady-state value
+without measurable ringing, and settling is complete within approximately
+10--15\,ns. This region represents the optimal design window: the fastest
+possible overshoot-free rising edge for the given 1\,nH gate loop inductance
+and 760\,pF $C_{GS}$. The theoretical critical damping condition from
+Eq.~\eqref{eq:rg_constraint} evaluates to $R_G \geq \sqrt{4L/C} = \sqrt{4 \times 1\,\text{nH} / 760\,\text{pF}} \approx 2.3\,\Omega$,
+which is consistent with the observed transition between under- and
+critically-damped behaviour between 1\,$\Omega$ and 2\,$\Omega$.
+
+\subsubsection{Over-damped Region ($R_G \geq 5\,\Omega$)}
+
+For $R_G = 5$\,$\Omega$ through 10\,$\Omega$, ringing is completely suppressed
+but the rise time degrades progressively. The $R_G = 10\,\Omega$ trace reaches
+steady-state only around 20--25\,ns, compared to under 10\,ns for the
+critically damped case. This slower transition directly increases the
+switching energy loss per cycle, as both $V_{DS}$ and $I_D$ overlap for
+a longer interval during turn-on.
+
+\section{MILLER EFFECT RESULTS}
+
+The combined $V_{DS}$ and $I_G$ waveforms from the Miller effect simulation
+are shown in Fig.~\ref{fig:miller_waveforms}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig_5.2.png}
+  \caption[Miller effect simulation waveforms ($V_{DS}$ and $I_G$).]{Miller effect simulation waveforms. Blue: $V_{DS}$ linear ramp
+           from 0\,V to 48\,V over $\approx$12\,ns
+           ($dV/dt \approx 4$\,V/ns). Green (three traces): gate current
+           $I_G$ for $R_1 = 1$, 5, and 10\,$\Omega$. The Miller
+           displacement current drives a large negative $I_G$ spike as
+           $V_{DS}$ rises, followed by damped LCR ringing. Lower $R_1$
+           produces a larger spike ($\approx -110$\,mA) and more sustained
+           oscillation; higher $R_1$ reduces the peak current and damps
+           the ringing within $\approx$20\,ns.}
+  \label{fig:miller_waveforms}
+\end{figure}
+
+\subsection{Drain Voltage Response}
+
+The $V_{DS}$ waveform (blue trace) rises linearly from 0\,V to 48\,V over
+approximately 12\,ns, producing a near-constant $dV_{DS}/dt \approx 4$\,V/ns.
+The transition is smooth with no measurable overshoot or ringing on the drain
+node, confirming that the 1\,m$\Omega$ series source resistance adequately
+models the bus and that power loop parasitic inductance in this single-FET
+configuration is well controlled.
+
+\subsection{Gate Current Profiles and Ringing}
+
+The gate current waveforms (green traces, three steps of $R_1 = 1$, 5, and
+10\,$\Omega$) exhibit the characteristic Miller-induced displacement current
+spike as described by Eq.~\eqref{eq:miller}. As $V_{DS}$ begins to rise at
+approximately 3\,ns, the displacement current $i_{DG} = C_{GD} \cdot dv_{DG}/dt$
+is forced out of the gate node, pulling $I_G$ sharply negative. For
+$R_1 = 1\,\Omega$ the spike reaches approximately $-100$ to $-110$\,mA,
+consistent with the large $dV_{DS}/dt$ and the 10--15\,pF $C_{GD}$ of the
+EPC2001C model. The current then reverses and overshoots positively as the
+gate LCR loop ($L_2 = 1$\,nH and $C_{GS} = 760$\,pF) resonates, producing
+sustained ringing that persists until approximately 20\,ns.
+
+For $R_1 = 5\,\Omega$ and $R_1 = 10\,\Omega$ the displacement current spikes
+are progressively reduced in magnitude and the post-spike ringing damps more
+quickly, with the $R_1 = 10\,\Omega$ trace settling closest to zero by 20\,ns.
+All three traces converge to a small positive steady-state gate current
+corresponding to the quiescent gate bias after $V_{DS}$ has stabilised.
+
+These results confirm that a low gate-loop resistance leads to high peak
+displacement currents and sustained $I_G$ oscillations that can stress the
+gate drive output stage. They directly motivate the asymmetric drive topology
+adopted in the DPT: the BAT54 Schottky diode bypass allows the 2\,$\Omega$
+turn-off path to rapidly discharge the gate without being limited by the
+10\,$\Omega$ turn-on resistor.
+
+\section{DOUBLE PULSE TEST RESULTS}
+
+This section presents the switching waveform observations for the revised
+design DPT configuration described in Section~\ref{sec:dpt_configs}.1.
+The driver in this configuration uses a direct resistor-diode path with no
+active buffering stage. Results for the final BJT totem-pole design are
+presented in Section~5.4.
+
+\subsection{Gate-Source Voltage Behaviour}
+
+The $V_{GS}$ waveform (V(N018,N019), Fig.~\ref{fig:dpt_vgs}) switches cleanly
+between 0\,V and approximately 4.9--5.0\,V, well within the recommended
+4.5--5.5\,V drive range.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_dpt_vgs}
+  \caption[$V_{GS}$ waveform from the revised DPT simulation.]{Gate-source voltage $V_{GS}$ waveform from the revised DPT
+           simulation. Pulse~1 spans 20\,ns--1.020\,\textmu s; Pulse~2
+           spans 1.240--1.450\,\textmu s. The signal remains within
+           0--5\,V with no destructive overshoot.}
+  \label{fig:dpt_vgs}
+\end{figure}
+
+Crucially, no overshoot beyond 5\,V is observed, in
+contrast to the earlier simulation which used a 4\,$\Omega$/0.6\,$\Omega$
+drive and exhibited 6--8\,V excursions. The revised 10\,$\Omega$/$2\,\Omega$
+asymmetric drive therefore successfully constrains $V_{GS}$ within the safe
+operating area.
+
+A distinct Miller plateau is visible in the $V_{GS}$ waveform at approximately
+2.0--2.2\,V during each switching transition. This plateau occurs while the
+gate drive current is fully consumed by charging and discharging $C_{GD}$,
+temporarily freezing $V_{GS}$ near the threshold voltage ($V_{to} = 1.4$\,V).
+Its presence confirms that Miller charge transfer is occurring as expected and
+that the device transitions through its active region during each switching
+event.
+
+The asymmetric turn-on and turn-off slopes are also clearly visible: the
+10\,$\Omega$ turn-on path produces a slower rising edge, while the 2\,$\Omega$
+BAT54 turn-off path generates a faster falling edge. This trade-off
+deliberately moderates turn-on $dV/dt$ to limit EMI while achieving rapid
+gate discharge to reduce turn-off losses.
+
+\subsection{Inductor Current Behaviour}
+
+The inductor current waveform $I(L)$ (Fig.~\ref{fig:dpt_il}) exhibits the
+characteristic triangular profile required for a valid DPT measurement.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_dpt_il}
+  \caption[Inductor current $I_L$ waveform from the revised DPT simulation.]{Inductor current $I_L$ waveform. Pulse~1 ramps the current from
+           0\,A to $25$\,A; the 210\,ns freewheeling gap holds the current;
+           Pulse~2 continues the ramp to approximately $29$\,A.}
+  \label{fig:dpt_il}
+\end{figure}
+
+During Pulse~1, the inductor current ramps linearly from 0\,A to
+approximately $25$\,A. The measured $dI/dt$ of approximately 24\,A/\textmu s
+is consistent with the theoretical value $V_d/L = 48\,\text{V} / 2\,\text{\textmu H} = 24$\,A/\textmu s,
+confirming correct circuit operation. The negative sign convention reflects the
+chosen current probe direction relative to the half-bridge output node.
+
+During the 210\,ns freewheeling period between the two pulses
+(1.030--1.240\,\textmu s), the inductor current holds steady at $25$\,A,
+circulating through the upper FET in its third-quadrant conduction mode. This
+stable plateau confirms that the dead-time is short enough to prevent
+significant current decay.
+
+At Pulse~2 turn-on (1.240\,\textmu s), the FET switches on against the full
+25\,A inductor current — the primary hard-switching stress condition. The
+current then continues to ramp, reaching approximately $29$\,A by the end of
+the second pulse. This is the correct operating point at which to evaluate
+switching losses, as it represents the worst-case current during the test.
+
+\subsection{Drain-Source Voltage Behaviour}
+
+The $V_{DS}$ waveform V(N001,N007) (Fig.~\ref{fig:dpt_vds}) shows the expected
+hard-switching characteristic of the low-side FET.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_dpt_vds}
+  \caption[$V_{DS}$ waveform from the revised DPT simulation.]{Drain-source voltage $V_{DS}$ waveform. Switching transitions show
+           very high $dV/dt$ characteristic of GaN. A peak overshoot of
+           $\approx$52.6\,V (5\% above the 48\,V rail) is observed at each
+           turn-off event.}
+  \label{fig:dpt_vds}
+\end{figure}
+
+The transitions exhibit the very high $dV/dt$ characteristic of GaN technology,
+confirming fast switching behaviour. A voltage overshoot of approximately
+52.6\,V is observed at each turn-off event, representing a 5\% spike above the
+48\,V supply rail. This overshoot is caused by the energy stored in the power
+loop inductances ($L_4$, $L_6$, $L_7$, each 50\,pH) releasing during the
+rapid current interruption: $V_{\mathrm{spike}} = L_{\mathrm{loop}} \cdot dI/dt$.
+
+High-frequency ringing follows each turn-off transition, arising from resonance
+between the loop inductances and the device output capacitance $C_{OSS}$.
+The oscillations settle within approximately 150\,ns, reflecting the combined
+damping effect of the loop resistance and gate driver impedance. No negative
+$V_{DS}$ excursion (third-quadrant reverse conduction) is observed at the
+drain node in this waveform, as the freewheeling path in the revised circuit is
+handled by the upper device body conduction.
+
+
+
+% ════════════════════════════════════════════════════
+%  SECTION 5.4: FINAL DESIGN DPT RESULTS
+% ════════════════════════════════════════════════════
+\section{FINAL DESIGN DOUBLE PULSE TEST RESULTS}
+\label{sec:final_dpt_results}
+
+This section presents the switching waveform observations for the final design
+DPT configuration described in Section~\ref{sec:dpt_configs}.2. The driver
+incorporates the discrete BJT totem-pole stage detailed in
+Section~\ref{sec:final_design}. All power-stage parameters are identical to
+those of Section~5.3 so that the two sets of results form a controlled
+comparison.
+
+The BJT totem-pole stage was validated through a complete double-pulse
+test simulation under identical operating conditions to Section~5.3: 48\,V
+supply, 2\,\textmu H load inductor, 100\,\textmu F bus capacitor, and
+50\,pH power loop parasitic inductances. The following subsections present
+the observed waveform behaviour for each signal of interest.
+
+\subsection{Gate-Source Voltage Behaviour}
+
+The $V_{GS}$ waveform (Fig.~\ref{fig:final_vgs}) swings between 0\,V and
+approximately 4.8\,V, providing a robust turn-on drive level for the EPC2001C
+while remaining safely below the 6\,V absolute maximum. The drive amplitude
+is consistent across both pulses, confirming stable totem-pole operation under
+the full inductor current load of the second pulse.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_final_vgs}
+  \caption[$V_{GS}$ waveform from the final design DPT.]{Gate-source voltage $V_{GS}$ waveform from the final design DPT.
+           The gate swings between 0\,V and $\approx$4.8\,V across both
+           pulses. A Miller plateau at $\approx$2.1\,V and a slight
+           negative dip at the start of Pulse~2 are clearly visible.}
+  \label{fig:final_vgs}
+\end{figure}
+
+% TODO: Add fig_final_vgs.png (VGS waveform from final BJT DPT simulation).
+
+A clear Miller plateau is resolved at approximately 2.1\,V during both
+turn-on transitions. This plateau identifies the period during which the
+gate drive current is fully consumed charging $C_{GD}$, temporarily arresting
+the rise of $V_{GS}$ near the threshold voltage ($V_{to} = 1.4$\,V). Its
+consistent appearance across both pulses confirms that Miller charge transfer
+is occurring as expected and that the device traverses its active region
+during every switching event.
+
+A slight negative voltage dip is observed at the beginning of Pulse~2
+(at approximately 1.24\,\textmu s). This transient is caused by $dV/dt$
+coupling through $C_{GD}$ as the drain-source voltage begins to fall at
+turn-on. The magnitude of the dip is small and does not approach any
+hazardous threshold, but it confirms that Miller injection is present and
+is being adequately managed by the low-impedance turn-off path of the final
+driver.
+
+The transition times follow the inverted PWL input precisely, with turn-on
+at 20\,ns, Pulse~1 turn-off at 1.030\,\textmu s, Pulse~2 turn-on at
+1.240\,\textmu s, and final turn-off at 1.450\,\textmu s, validating correct
+logic timing through the BJT stage.
+
+\subsection{Inductor Current Behaviour}
+
+The inductor current $I_D$ (Fig.~\ref{fig:final_il}) exhibits the expected
+triangular profile throughout the test, confirming correct hard-switching
+operation.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_final_il}
+  \caption[Inductor current $I_D$ from the final design DPT.]{Inductor current $I_D$ from the final design DPT. Pulse~1 ramps
+           linearly to $25$\,A at a slope of $\approx$24\,A/\textmu s;
+           the freewheeling phase holds at $25$\,A; Pulse~2 ramps to a
+           peak of $29$\,A.}
+  \label{fig:final_il}
+\end{figure}
+
+% TODO: Add fig_final_il.png (inductor current waveform from final BJT DPT simulation).
+
+During Pulse~1, the current ramps linearly from 0\,A to $25$\,A by
+1.030\,\textmu s. The ramp slope of approximately 24\,A/\textmu s is
+consistent with the theoretical value $V_d / L = 48\,\text{V} / 2\,\text{\textmu H}$,
+confirming that the 2\,\textmu H inductor does not saturate at these current
+levels. During the freewheeling phase (1.030--1.240\,\textmu s), the current
+remains stable at $25$\,A, circulating through the upper FET $M_3$ in its
+third-quadrant conduction mode. At the start of Pulse~2 (1.240\,\textmu s),
+the lower FET turns on against the full $25$\,A inductor current, constituting
+the true hard-switching event. The current continues to ramp, reaching a peak of approximately $29$\,A at the end of the second pulse.
+
+\subsection{Drain-Source Voltage Behaviour}
+
+The $V_{DS}$ waveform (Fig.~\ref{fig:final_vds}) displays the characteristic
+extremely fast switching transitions of a GaN FET, with fall and rise times
+that are markedly shorter than those of a comparable silicon device.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig_final_vds}
+  \caption[$V_{DS}$ waveform from the final design DPT.]{Drain-source voltage $V_{DS}$ from the final design DPT. Turn-off
+           events at 1.030\,\textmu s and 1.450\,\textmu s show a peak
+           overshoot of $\approx$51.6\,V (7.5\% above the 48\,V rail)
+           followed by high-frequency ringing settling within
+           $\approx$120\,ns.}
+  \label{fig:final_vds}
+\end{figure}
+
+% TODO: Add fig_final_vds.png (VDS waveform from final BJT DPT simulation).
+
+At each turn-off event (1.030\,\textmu s and 1.450\,\textmu s), the voltage
+overshoots to approximately 51.6\,V, representing an 7.5\% overshoot above the
+48\,V supply rail. This spike arises from the energy stored in the 50\,pH
+source inductance $L_6$ and $L_7$ during the rapid current interruption,
+consistent with $V_{\mathrm{spike}} = L_{\mathrm{loop}} \cdot dI/dt$.
+High-frequency ringing follows each overshoot and settles within approximately
+120\,ns, driven by the resonance between $C_{OSS}$ and the residual power
+loop inductances.
+
+At Pulse~2 turn-on (1.240\,\textmu s), $V_{DS}$ falls rapidly while the
+inductor current is already at $25$\,A, confirming a genuine hard-switching
+commutation. The speed of this fall, combined with the stable $V_{GS}$
+behaviour described above, demonstrates that the BJT totem-pole driver
+maintains high switching speeds comparable to those of the preliminary circuit
+while keeping $V_{GS}$ safely within the 0--6\,V operating window throughout.
+
+\subsection{Summary of Final Design Performance}
+
+The final BJT totem-pole gate driver circuit successfully meets all design
+targets derived from the preceding simulation studies. The key performance
+metrics are consolidated in Table~\ref{tab:final_perf}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Final design DPT performance summary.}
+  \label{tab:final_perf}
+  \begin{tabular}{lcc}
+    \toprule
+    Parameter & Observed Value & Target / Limit \\
+    \midrule
+    $V_{GS}$ drive level        & $\approx$4.8\,V     & 4.5--5.5\,V \\
+    $V_{GS}$ peak overshoot     & None                & $<$6\,V \\
+    Miller plateau voltage      & $\approx$2.1\,V     & $>V_{th}$, $<6$\,V \\
+    Inductor current ramp rate  & $\approx$24\,A/\textmu s & $V_d/L = 24$\,A/\textmu s \\
+    Peak inductor current       & $\approx$29\,A      & $\leq$25\,A rated \\
+    $V_{DS}$ peak overshoot     & $\approx$51.6\,V (7.5\%) & $<$100\,V abs. max \\
+    $V_{DS}$ ringing settling time & $\approx$120\,ns & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TODO: Add measured E_on and E_off values to Table~\ref{tab:final_perf}
+% once switching loss integration is completed for the final circuit.
+
+% ════════════════════════════════════════════════════
+%  CHAPTER 6: CONCLUSIONS AND SCOPE FOR FUTURE WORK
+% ════════════════════════════════════════════════════
+\chapter{CONCLUSIONS AND SCOPE FOR FUTURE WORK}
+
+\section{CONCLUSIONS}
+
+\subsection{Gate Resistance and Damping}
+
+The gate drive circuit behaves as a second-order RLC system. For the EPC2001C
+(with 1\,nH gate loop inductance and 760\,pF $C_{GS}$), the optimal design
+window is the near-critically damped region ($R_G \approx 2$--4\,$\Omega$).
+This range provides the fastest rising edge without the destructive overshoot
+($>$6\,V) seen in under-damped configurations ($R_G < 1\,\Omega$), or the
+excessive switching losses found in over-damped states ($R_G > 5\,\Omega$).
+
+\subsection{Miller Effect and Asymmetric Drive}
+
+High $dV/dt$ transitions ($\approx$4\,V/ns) induce significant displacement
+current spikes (up to $-110$\,mA) through the gate-drain capacitance $C_{GD}$.
+Low gate resistance exacerbates these oscillations, potentially stressing the
+driver output. The implementation of an asymmetric drive topology
+(10\,$\Omega$ turn-on, 2\,$\Omega$ turn-off) is essential; it constrains
+$V_{GS}$ within the safe operating area while enabling rapid gate discharge
+via the diode bypass path.
+
+\subsection{Double Pulse Test Performance}
+
+The circuit correctly demonstrates standard DPT behaviour. The inductor current
+ramp rate (24\,A/\textmu s) aligns with the theoretical calculation ($V_d/L$),
+reaching a test current of 25\,A for the critical hard-switching event and
+peaking at 29\,A. The 2\,\textmu H inductor shows no signs of saturation at
+these levels.
+
+\subsection{Final Driver and Parasitic Impacts}
+
+The final BJT totem-pole driver provides a robust gate swing (0--4.8\,V) and
+successfully manages Miller injection, visible as a small negative dip at
+Pulse~2 turn-on. While GaN technology enables extremely high switching speeds,
+the 50\,pH power loop parasitic inductances lead to a visible 11\% voltage
+overshoot ($\approx$53\,V) during turn-off events. These transients are
+well-damped, settling within 120--150\,ns.
+
+\subsection{Summary of Key Metrics}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of key performance metrics from the final design DPT.}
+  \label{tab:conclusions_summary}
+  \begin{tabular}{lc}
+    \toprule
+    Metric & Outcome \\
+    \midrule
+    Optimal $R_G$                      & 2\,$\Omega$ -- 4\,$\Omega$ \\
+    Max $V_{GS}$ overshoot (final)     & $\approx$4.8\,V (Safe) \\
+    $V_{DS}$ peak overshoot            & $\approx$51.6\,V (7.5\% spike) \\
+    Current ramp rate                  & 24\,A/\textmu s \\
+    Hard-switching current             & 25\,A \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{SCOPE FOR FUTURE WORK}
+
+% TODO: Expand this section once hardware prototype results are available.
+% Suggested directions are listed below as a starting point.
+
+The simulation results provide a solid foundation for hardware implementation.
+The following directions are identified for future work:
+
+\begin{enumerate}
+  \item \textbf{Hardware prototype:} Fabricate a PCB gate driver circuit
+        incorporating the asymmetric drive path and validate the simulated
+        switching waveforms with actual measurements.
+  \item \textbf{PCB layout optimisation:} Quantify the relationship between
+        gate and power loop inductance and PCB layout geometry to establish
+        practical routing guidelines for sub-1\,nH inductance targets.
+  \item \textbf{Gate clamp implementation:} Investigate active or passive
+        gate clamp circuits to limit $V_{GS}$ overshoot below 6\,V under
+        worst-case conditions.
+  \item \textbf{Thermal characterisation:} Measure junction temperature rise
+        at switching frequencies above 1\,MHz to validate GaN's thermal
+        resilience advantage over silicon.
+  \item \textbf{Soft-switching topologies:} Explore ZVS operation to reduce
+        turn-on switching loss and further exploit GaN's low $C_{OSS}$.
+\end{enumerate}
+
+% ════════════════════════════════════════════════════
+%  APPENDICES
+% ════════════════════════════════════════════════════
+
+\chapter{EPC2001C DEVICE PARAMETERS}
+
+The virtual EPC2001C VDMOS model parameters used in all LTspice simulations
+are listed in Table~A-II~1. These parameters were extracted from the EPC2001C
+datasheet and adapted for the VDMOS SPICE primitive.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Virtual\_EPC2001C VDMOS model parameters.}
+  \label{tab:epc_params}
+  \begin{tabular}{llc}
+    \toprule
+    SPICE Parameter & Description & Value \\
+    \midrule
+    Ron   & On-state drain resistance        & 5.6\,m$\Omega$ \\
+    Vto   & Threshold voltage                & 1.4\,V \\
+    Kp    & Transconductance coefficient     & 100 \\
+    Cgs   & Gate-to-source capacitance       & 760\,pF \\
+    Cgdmax & Maximum gate-to-drain capacitance & 15\,pF \\
+    Cgdmin & Minimum gate-to-drain capacitance & 10\,pF \\
+    Cjo   & Zero-bias junction capacitance   & 420\,pF \\
+    m     & Junction grading coefficient     & 0.4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The full model declaration used in the netlist is:
+\begin{center}
+  \texttt{.model Virtual\_EPC2001C VDMOS(Ron=5.6m Vto=1.4 Kp=100}\\
+  \texttt{Cgs=760p Cgdmax=15p Cgdmin=10p Cjo=420p m=0.4)}
+\end{center}
+
+% TODO: Cross-reference with the EPC2001C datasheet values once the
+% final report references are confirmed.
+
+% ════════════════════════════════════════════════════
+%  REFERENCES
+% ════════════════════════════════════════════════════
+\renewcommand{\bibname}{REFERENCES}
+\begin{thebibliography}{99}
+
+\bibitem{niu2018}
+  Y.-C. Niu, Y.-T. Huang, C.-L. Chen, and Y.-M. Chen,
+  ``Design considerations of the gate drive circuit for GaN HEMT devices,''
+  in \textit{Proc. IEEE Int. Power Electron. Conf. (IPEC)}, 2018.
+
+\bibitem{epc2001c}
+  Efficient Power Conversion Corporation,
+  ``EPC2001C -- Enhancement mode power transistor,''
+  eGaN\textsuperscript{\textregistered} FET Datasheet, Rev. July 2025.
+  [Online]. Available: \url{https://epc-co.com}
+
+\bibitem{rohm2024}
+  ROHM Semiconductor,
+  ``GaN transistors overview,''
+  [Online]. Available:
+  \url{https://techweb.rohm.com/product/transistors-diodes/transistors/9186/}
+
+\end{thebibliography}
+
+% ════════════════════════════════════════════════════
+%  BIBLIOGRAPHY
+% ════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries BIBLIOGRAPHY\par}
+\end{center}
+\vspace{0.5cm}
+
+\begin{itemize}[leftmargin=0pt, itemindent=0pt, label={}]
+  \setlength{\itemsep}{0.8em}
+
+  \item A. Lidow, J. Strydom, M. de Rooij, and D. Reusch,
+    \textit{GaN Transistors for Efficient Power Conversion}, 2nd ed.
+    Chichester, UK: Wiley, 2014.
+
+  \item E. A. Jones, F. F. Wang, and D. Costinett,
+    ``Review of commercial GaN power devices and GaN-based converter design
+    challenges,''
+    \textit{IEEE J. Emerg. Sel. Topics Power Electron.}, vol.~4, no.~3,
+    pp.~707--719, Sep. 2016.
+
+  \item D. Reusch and J. Strydom,
+    ``Understanding the effect of PCB layout on circuit performance with
+    wide bandgap transistors,''
+    in \textit{Proc. IEEE Appl. Power Electron. Conf. (APEC)},
+    Fort Worth, TX, USA, Mar. 2014, pp.~3151--3157.
+
+  \item X. Huang, Q. Li, Z. Liu, and F. C. Lee,
+    ``Analytical loss model of high voltage GaN HEMT in cascode
+    configuration,''
+    \textit{IEEE Trans. Power Electron.}, vol.~29, no.~5,
+    pp.~2208--2219, May 2014.
+
+  \item Z. Zhang, F. Wang, L. M. Tolbert, B. J. Blalock, and D. Costinett,
+    ``Evaluation of switching performance of SiC and GaN power devices in
+    PWM inverter application,''
+    \textit{IEEE Trans. Power Electron.}, vol.~30, no.~10,
+    pp.~5488--5501, Oct. 2015.
+
+  \item Z. Chen, D. Boroyevich, and R. Burgos,
+    ``Experimental parametric study of the parasitic inductance influence
+    on MOSFET switching characteristics,''
+    in \textit{Proc. IEEE Int. Power Electron. Conf. (IPEC)},
+    Sapporo, Japan, 2010, pp.~164--169.
+
+  \item Efficient Power Conversion Corporation,
+    ``EPC9001 development board: User guide,''
+    EPC Application Note, 2019.
+    [Online]. Available: \url{https://epc-co.com}
+
+  \item Texas Instruments,
+    ``GaN power stage design guide,''
+    Application Report SLPA025, 2019.
+    [Online]. Available: \url{https://www.ti.com}
+
+  \item Infineon Technologies,
+    ``Gate resistor for power devices,''
+    Application Note AN2015-04, 2020.
+    [Online]. Available: \url{https://www.infineon.com}
+
+\end{itemize}
+
+\end{document}

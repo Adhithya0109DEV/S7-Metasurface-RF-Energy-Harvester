@@ -1,7 +1,15 @@
-# S7/S8 Capstone Project: 2.4 GHz Metasurface RF Energy Harvester with Integrated PMU
+# Energy Harvesting Metasurface for Low Power IoT Devices
 
-## Project Overview
-This repository contains the simulation files, hardware schematics, firmware, measurement data, and documentation for the design and implementation of a 2.4 GHz metasurface RF energy harvester with an integrated low-voltage rectifier and power-management unit (PMU).
+The project is **submitted and closed**, confirmed on 2026-12-08. The teammate resolved the remaining handover issues and completed the presentation.
+
+The completed work reproduces a defected-ground metasurface in CST and extends it with gap-impedance extraction and a matched SMS7630 rectifier simulation. Fabrication, measurements, PMU hardware, and IoT firmware remained future work.
+
+- [Project log](log.md): session history and closure confirmation.
+- [Handoff](HANDOFF.md): final status and archive navigation.
+- [S7 report](docs/reports/S7_Report/main.pdf) and [source guide](docs/reports/S7_Report/README.md).
+- [Presentation](docs/presentations/New%20Project/main.pdf) and [LaTeX source](docs/presentations/New%20Project/main.tex).
+
+The directory layout below includes folders reserved for the original broader scope; it does not imply that hardware or measurement work was completed.
 
 ---
 

@@ -1,0 +1,834 @@
+\documentclass[12pt,a4paper]{report}
+
+% ─── Packages ───────────────────────────────────────────────
+\usepackage[
+  left=1.5in,
+  right=1.25in,
+  top=1in,
+  bottom=1.25in
+]{geometry}
+\usepackage{times}          % Times New Roman font
+\usepackage{setspace}       % Line spacing
+\usepackage{titlesec}       % Chapter/section heading formatting
+\usepackage{tocloft}        % TOC formatting
+\usepackage{graphicx}       % Images
+\usepackage{amsmath}        % Equations
+\usepackage{fancyhdr}       % Headers/footers
+\usepackage{xurl}           % Better URL line breaks
+\usepackage{hyperref}       % Hyperlinks in PDF
+\usepackage{caption}        % Figure/table captions
+\usepackage{nomencl}        % List of symbols
+\usepackage{booktabs}       % Better tables
+\usepackage{parskip}        % Paragraph spacing
+\usepackage{enumitem}       % List customisation
+\usepackage{microtype}      % Improved text justification
+
+\hypersetup{hypertexnames=false}
+\emergencystretch=2em
+
+% ─── Line Spacing ───────────────────────────────────────────
+\setstretch{1.5}
+
+% ─── Chapter Heading Format ─────────────────────────────────
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{14}{16}\bfseries\centering}
+  {CHAPTER \thechapter}
+  {0pt}
+  {\MakeUppercase}
+
+\titlespacing*{\chapter}{0pt}{-30pt}{20pt}
+
+\newcommand{\chapterpagegeometry}{%
+  \newgeometry{top=2in, bottom=1.25in, left=1.5in, right=1.25in}%
+}
+\newcommand{\resetgeometry}{%
+  \restoregeometry%
+}
+
+% ─── Section Heading Format ─────────────────────────────────
+\titleformat{\section}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesection}
+  {1em}
+  {\MakeUppercase}
+
+% ─── Subsection Heading Format ──────────────────────────────
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+% ─── Sub-subsection Heading Format ──────────────────────────
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{14}\bfseries\itshape}
+  {\thesubsubsection}
+  {1em}
+  {}
+
+% ─── Equation Numbering: (chapter.number) ───────────────────
+\numberwithin{equation}{chapter}
+
+% ─── Figure & Table Numbering ───────────────────────────────
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+
+\captionsetup[table]{position=above, labelfont=bf}
+\captionsetup[figure]{position=below, labelfont=bf}
+
+% ─── Page Style ─────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ─── Nomenclature setup ─────────────────────────────────────
+\makenomenclature
+
+
+% ════════════════════════════════════════════════════════════
+\begin{document}
+
+% ─── FRONT MATTER: no page numbers ──────────────────────────
+\pagenumbering{gobble}
+
+% ════════════════════════════════════════════════════
+%  COVER / TITLE PAGE
+% ════════════════════════════════════════════════════
+\begin{titlepage}
+\begin{center}
+  \vspace*{-1cm}
+  {\fontsize{14}{16}\bfseries Energy Harvesting Metasurface for Low Power IoT Devices\par}
+  \vspace{0.3cm}
+  {\large\bfseries Project Report\par}
+  \vspace{0.3cm}
+  {\itshape Submitted in partial fulfillment of the requirements
+   for the award of the degree of\par}
+  \vspace{0.3cm}
+  {\bfseries Bachelor of Technology\par}
+  {\itshape in\par}
+  {\bfseries Electrical and Electronics Engineering\par}
+  \vspace{0.3cm}
+  {\itshape by\par}
+  \vspace{0.3cm}
+
+  \begin{tabular}{ll}
+    \bfseries Adhithya Dev M P   & (\itshape Roll No.: B230627EE) \\[2pt]
+    \bfseries A Srinidhi         & (\itshape Roll No.: B230719EE) \\[2pt]
+    \bfseries Aswin R            & (\itshape Roll No.: B230851EE) \\[2pt]
+    \bfseries Aravind N R        & (\itshape Roll No.: B230194EE) \\
+  \end{tabular}
+
+  \vspace{0.3cm}
+  {\itshape Under the guidance of\par}
+  \vspace{0.3cm}
+  \begin{tabular}{cc}
+    \bfseries Dr. Sandeep J & \bfseries Dr. Natesan Yogesh \\
+    (Guide) & (Co-Guide) \\
+    \itshape Assistant Professor & \itshape Associate Professor \\
+    Dept. of Electrical Engineering & Dept. of Physics \\
+  \end{tabular}
+
+  \vfill
+
+  \includegraphics[height=0.7in]{nitc-logo.png}
+
+  \vspace{0.2cm}
+  {\large Electrical Engineering Department\par}
+  {\large National Institute of Technology Calicut\par}
+  \vspace{0.1cm}
+  {\bfseries November 2026\par}
+\end{center}
+\end{titlepage}
+
+% ════════════════════════════════════════════════════
+%  CERTIFICATE PAGE
+% ════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries CERTIFICATE\par}
+\end{center}
+\vspace{1cm}
+
+\noindent This is to certify that the report entitled
+``\textbf{Energy Harvesting Metasurface for Low Power IoT Devices}''
+is a bonafide record of the Project done by
+\textbf{Adhithya Dev M P} (\textit{Roll No.:} \textbf{B230627EE}),
+\textbf{A Srinidhi} (\textit{Roll No.:} \textbf{B230719EE}),
+\textbf{Aswin R} (\textit{Roll No.:} \textbf{B230851EE}),
+and \textbf{Aravind N R} (\textit{Roll No.:} \textbf{B230194EE})
+under our supervision, in partial fulfillment of the requirements for
+the award of the degree of \textbf{Bachelor of Technology} in
+\textbf{Electrical and Electronics Engineering}
+from \textbf{National Institute of Technology Calicut},
+and this work has not been submitted elsewhere for the award of a degree.
+
+\vspace{2cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+  \textbf{Dr. Sandeep J}\\
+  (Guide)\\
+  \textit{Assistant Professor}\\
+  Dept. of Electrical Engineering
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \textbf{Dr. Natesan Yogesh}\\
+  (Co-Guide)\\
+  \textit{Associate Professor}\\
+  Dept. of Physics
+\end{minipage}
+
+\vspace{2.5cm}
+
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \textbf{Professor \& Head}\\
+  \textit{Dept. of Electrical Engineering}
+\end{minipage}
+
+\vspace{1.5cm}
+
+\noindent\textit{Place}: Calicut\\
+\textit{Date}\phantom{e}: 29 November 2026
+
+\vspace{1.5cm}
+\begin{center}
+  [Department Seal]
+\end{center}
+
+% ════════════════════════════════════════════════════
+%  ACKNOWLEDGEMENT
+% ════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries ACKNOWLEDGEMENT\par}
+\end{center}
+\vspace{0.5cm}
+
+I would like to express my sincere gratitude to my project guide, Dr. Sandeep J, for his invaluable guidance, constant encouragement, and technical insights throughout the design of the energy harvesting metasurface for low power IoT devices. His mentorship was instrumental in navigating the complexities of rectifier design and power management for ultra-low-power IoT systems. I am equally grateful to my co-guide, Dr. Natesan Yogesh, Department of Physics, whose expertise in metamaterials and electromagnetic absorbers was vital in shaping the metasurface unit cell design and its full-wave electromagnetic analysis. I am also deeply thankful to Dr. Jagadanand, Head of Department, for providing the necessary academic leadership and institutional resources required to carry out this project effectively.
+
+Special thanks are extended to the laboratory staff for their technical assistance and for facilitating a conducive environment for our simulation and design work. Their support in managing the lab facilities was vital to the steady progression of our research.
+
+\vspace{2cm}
+\hfill
+\begin{minipage}[t]{0.4\textwidth}
+  Adhithya Dev M P\\
+  A Srinidhi\\
+  Aswin R\\
+  Aravind N R
+\end{minipage}
+
+% ════════════════════════════════════════════════════
+%  ABSTRACT
+% ════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries ABSTRACT\par}
+\end{center}
+\vspace{0.5cm}
+
+We reproduce in CST Studio Suite 2019 the defected-ground metasurface of Vinod, Kumar and Saha (IEEE MAPCON 2025) for RF energy harvesting at 2.45~GHz, and add the rectifier that the paper leaves as future work. The unit cell is a single square loop on RT/duroid 5880, with a square hole in the ground plane where a rectifier can sit. Since the paper gives no load or feed, we used a 1.9~$\Omega$ load across a 0.5~mm gap and retuned the period to 23.1~mm. The absorption efficiency is 97.8\% with a full ground, 96.3\% with a 12~mm hole and 77.7\% with a 14.6~mm hole, against the paper's 92.6\%, 90.1\% and 75.0\%. Absorption efficiency includes the losses in the cell, so these values are an upper bound on the paper's load-power efficiency. The full-ground and 14.6~mm resonances agree with the paper to within 10~MHz, while the 12~mm resonance lies 31~MHz lower. The proposed design, built on the 14.6~mm cell, presents $4.89 + j3.03~\Omega$ at the gap, and a matched SMS7630 rectifier fed from this impedance reaches an RF-to-DC efficiency of 43.1\% at $-10$~dBm into a 3~k$\Omega$ load. All results are from simulation.
+
+% ════════════════════════════════════════════════════
+%  PRELIMINARY PAGES — roman page numbers
+% ════════════════════════════════════════════════════
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ── Table of Contents ───────────────────────────────────────
+\renewcommand{\contentsname}{\centering CONTENTS}
+\tableofcontents
+
+% ── List of Abbreviations ───────────────────────────────────
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries LIST OF ABBREVIATIONS\par}
+\end{center}
+\vspace{0.5cm}
+\begin{tabbing}
+  XXXXXXXXXX \= \kill
+  AC     \> Alternating Current \\
+  BW     \> Bandwidth \\
+  CST    \> Computer Simulation Technology (CST Studio Suite) \\
+  DC     \> Direct Current \\
+  DG-MS  \> Defected-Ground Metasurface \\
+  FG-MS  \> Full-Ground Metasurface \\
+  FR-4   \> Flame Retardant 4 (glass-epoxy laminate) \\
+  FSS    \> Frequency Selective Surface \\
+  IEEE   \> Institute of Electrical and Electronics Engineers \\
+  IoT    \> Internet of Things \\
+  ISM    \> Industrial, Scientific and Medical (radio band) \\
+  MAPCON \> Microwaves, Antennas and Propagation Conference \\
+  PCB    \> Printed Circuit Board \\
+  RF     \> Radio Frequency \\
+  RLC    \> Resistor--Inductor--Capacitor \\
+  SSL    \> Single Square Loop \\
+  TE     \> Transverse Electric \\
+  TM     \> Transverse Magnetic \\
+\end{tabbing}
+
+% ── List of Symbols ─────────────────────────────────────────
+\newpage
+\begin{center}
+  {\fontsize{14}{16}\bfseries LIST OF SYMBOLS\par}
+\end{center}
+\vspace{0.5cm}
+\begin{tabbing}
+  XXXXXXXXXXX \= \kill
+  % ── Greek ────────────────────────────────────────────────
+  $\eta$                         \> RF-to-AC (capturing) efficiency of the paper \\
+  $\eta_{\mathrm{RF\text{-}DC}}$ \> RF-to-DC efficiency of the rectifier \\
+  % ── English lowercase ────────────────────────────────────
+  $d$                            \> Side of the square ground defect (mm) \\
+  $f_0$                          \> Resonant frequency (Hz) \\
+  $g$                            \> Width of the load gap (mm) \\
+  $h$                            \> Substrate thickness (mm) \\
+  $s$                            \> Cell edge spacing (mm) \\
+  $t$                            \> Metal thickness (mm) \\
+  % ── English uppercase ────────────────────────────────────
+  $A$                            \> Absorption efficiency \\
+  $L$                            \> Unit cell period (mm) \\
+  $P_{\mathrm{in}}$              \> Input RF power to the rectifier (dBm) \\
+  $P_{\mathrm{incident}}$        \> RF power incident on the unit cell (W) \\
+  $P_{\mathrm{load}}$            \> Power dissipated in the load resistor (W) \\
+  $R$                            \> Load resistance in the unit cell ($\Omega$) \\
+  $R_L$                          \> DC load resistance of the rectifier ($\Omega$) \\
+  $S_{11}$, $S_{22}$             \> Reflection coefficient (S-parameter) \\
+  $S_{21}$, $S_{12}$             \> Transmission coefficient (S-parameter) \\
+  $V_{\mathrm{DC}}$              \> DC output voltage of the rectifier (V) \\
+  $W$                            \> Loop width (mm) \\
+  $Z$                            \> Impedance at the load gap ($\Omega$) \\
+  $Z_0$                          \> Reference impedance of the port ($\Omega$) \\
+  $Z_{\max}$, $Z_{\min}$         \> Floquet ports above and below the unit cell \\
+\end{tabbing}
+
+% ── List of Figures ─────────────────────────────────────────
+\newpage
+\renewcommand{\listfigurename}{\centering LIST OF FIGURES}
+\listoffigures
+
+% ── List of Tables ──────────────────────────────────────────
+\newpage
+\renewcommand{\listtablename}{\centering LIST OF TABLES}
+\listoftables
+
+% ════════════════════════════════════════════════════
+%  MAIN MATTER — Arabic page numbers
+% ════════════════════════════════════════════════════
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{INTRODUCTION}
+\section{BACKGROUND}
+Low-power IoT sensors are usually run from batteries that have to be replaced or recharged. Ambient radio frequency (RF) energy from Wi-Fi, Bluetooth and cellular transmitters can supply part of that power without a battery change. The 2.45~GHz ISM band is a practical choice for this: indoor Wi-Fi and Bluetooth traffic is dense there, and the wavelength allows a unit cell of about 23~mm.
+
+A metasurface is a periodic array of subwavelength resonators. As a harvester, each cell collects the power incident on its own area, and a rectifier turns that power into DC. The panel is flat, and its output grows by tiling more cells.
+
+The rectifier needs somewhere to sit. Diodes and traces on the illuminated side scatter the wave and detune the cell. Vinod, Kumar and Saha (IEEE MAPCON 2025) place a square hole in the ground plane, under the region of the loop where the surface current is low, and leave the rectifier room there, so no extra layer is needed. They report about 92\% RF-to-AC efficiency for the full-ground cell and about 90\% when the hole is 12~mm wide. A hole of 14.6~mm reaches the high-current region, shifts the resonance to about 2.4~GHz and lowers the efficiency to roughly 75\%. The paper lists rectifier co-design as future work.
+
+\section{PROBLEM STATEMENT}
+This work has two parts. The first is to reproduce the full-ground and defected-ground cells of Vinod, Kumar and Saha in CST Studio Suite 2019, stating the assumptions the paper leaves open, and to check that the ground hole leaves the resonance and absorption unchanged. The second is to carry out the paper's future work in simulation: find the impedance the cell presents to a rectifier, design a matching network and diode rectifier for it, and estimate the RF-to-DC efficiency.
+
+\section{OBJECTIVES}
+The objectives of this work are:
+\begin{enumerate}
+  \item To reproduce in CST Studio Suite 2019 the comparison between the full-ground cell and the defected-ground cell, in terms of $S_{11}$, absorption, surface current and load power.
+  \item To extract the impedance the cell presents at the load gap at 2.45~GHz.
+  \item To connect an SMS7630 Schottky diode rectifier with a matching network to the cell and estimate the RF-to-DC efficiency against input power and load resistance.
+\end{enumerate}
+
+\section{SCOPE AND ORGANISATION OF THE REPORT}
+The work is limited to simulation, and nothing was fabricated. Where the paper is silent, the load, gap and feed are our own assumptions and are marked as such. Chapter~2 reviews the related literature. Chapter~3 sets out the theory behind the cell, the defected ground and the rectifier. Chapter~4 describes the simulation methodology, including the CST models. Chapter~5 presents and discusses the results, and Chapter~6 gives the conclusions and scope for future work.
+
+\chapter{REVIEW OF LITERATURE}
+\section{METAMATERIALS AND ABSORBERS}
+Metamaterials gained wide attention through work on negative refraction \cite{pendry}. By designing the resonance of each unit, the effective electromagnetic parameters of the structure can be set over a chosen band, and this has been used for filters, antennas and absorbers. Zhang et al.\ \cite{zhang} built a broadband absorber from an FR-4 substrate, a resonant metal pattern, lumped resistors and a metal backplate. With a unit size of $0.11\lambda_L$, it absorbs more than 90\% between 2.7 and 12.7~GHz and is insensitive to polarization and incidence angle. A resonant absorber and an energy harvester share the same first step, which is to capture the incident wave without reflecting it. The harvester differs in that the captured power must be delivered to a load.
+
+\section{RECTIFYING METASURFACES}
+A rectifying metasurface puts the diodes in the unit cell itself, which removes the feed lines and the separate matching network \cite{lei}. Varis et al.\ \cite{varis} built a metasurface with resonances near 1.3 and 2.2~GHz that works for both TE and TM polarization. A diode rectifier with four SMS-7630-079LF Schottky diodes and a 10~$\mu$F capacitor turns the induced current into DC, and the output voltage rises with incident power. The structure was also tested against a Wi-Fi router. Lei et al.\ \cite{lei} designed a dual-band rectifying metasurface on a multimode patch with ring slots and H-shaped slots, which excite four resonant modes. A $6\times6$ prototype has a measured total efficiency above 50\% from 2.51 to 2.595~GHz, with a peak of 53\%, and above 35\% from 5.68 to 5.8~GHz, with a peak of 42.2\%.
+
+\vspace{2em}
+\section{DEFECTED GROUND METASURFACE}
+Vinod, Kumar and Saha \cite{vinod} examine the surface current of a single square loop unit cell and etch a hole in the ground plane only where the current is low. The hole leaves the resonant mode largely unchanged and leaves space for a rectifier in the ground plane, so no extra layer is needed. Their simulated RF-to-AC efficiency is about 90\%, close to the full-ground value. This is the paper reproduced in the present work. It does not give the load, the feed or a DC result.
+
+\section{SUMMARY AND RESEARCH GAP}
+Table~\ref{tab:lit} compares the papers reviewed.
+
+\begin{table}[h]
+\centering
+\caption{Summary of the reviewed energy harvesting metasurfaces}
+\label{tab:lit}
+\small
+\begin{tabular}{p{2.3cm} p{2.2cm} p{3.6cm} p{3.6cm}}
+\hline
+Work & Band & Result & Limitation \\
+\hline
+Wang et al.\ \cite{wang} & 2.45, 5.8~GHz & Efficiency above 80\% at both bands & Lumped load only, no rectifier \\
+Liu et al.\ \cite{liu} & Single band, widened by FSS & Wider bandwidth, wide-angle insensitivity & Extra FSS layer above the cell \\
+Chaudhary et al.\ \cite{chaudhary} & 4 to 7~GHz & About 48\% efficiency, transparent & Simulation only, rectifier left for later \\
+Varis et al.\ \cite{varis} & 1.3, 2.2~GHz & DC voltage rises with incident power & Measured voltage only \\
+Lei et al.\ \cite{lei} & 2.5, 5.8~GHz & Measured efficiency up to 53\% & Diodes placed in the cell \\
+Vinod et al.\ \cite{vinod} & 2.45~GHz & About 90\% RF-to-AC with hole in ground & No load details, no DC result \\
+\hline
+\end{tabular}
+\end{table}
+
+The reviewed designs either stop at power delivered to a lumped load or put the rectifier into a layer above the ground. The defected-ground cell offers a place for the rectifier inside the ground plane, but its RF-to-DC performance has not been shown. This work reproduces the cell in CST, extracts the impedance it presents at the load gap, and estimates the rectifier efficiency with a matching network and an SMS7630 diode.
+
+\chapter{THEORETICAL FRAMEWORK}
+\section{OPERATING PRINCIPLE OF THE METASURFACE HARVESTER}
+The harvester is an infinite periodic array of identical unit cells, and its behaviour is found by simulating one cell. In the full-wave solver, periodic boundaries on the four sides of the cell represent the neighbouring cells, and Floquet ports on the top and bottom launch and receive a plane wave at normal incidence. Each cell is a single square loop (SSL) of copper on a grounded RT/duroid 5880 substrate. The incident wave induces a current in the loop, the loop resonates near 2.45~GHz, and the power it takes up is dissipated in a load placed across a small gap in the loop. The array is meant to be followed by a rectifier that turns this power into DC \cite{vinod}.
+
+\section{ABSORPTION AND POWER BALANCE}
+Seen from free space, the surface presents an impedance $Z_s$, and the reflection coefficient is
+\begin{equation}
+  \Gamma = \frac{Z_s - \eta_0}{Z_s + \eta_0},
+\end{equation}
+where $\eta_0 \approx 377~\Omega$ is the impedance of free space \cite{pozar}. The fraction of incident power that the structure absorbs follows from the power balance
+\begin{equation}
+  A(\omega) = 1 - |S_{11}|^2 - |S_{21}|^2 .
+  \label{eq:absorption}
+\end{equation}
+With a full ground plane no power is transmitted, so $S_{21} = 0$ and $A \to 1$ when $Z_s = \eta_0$. A hole in the ground plane makes $S_{21}$ nonzero, and the transmitted share is lost to the harvester.
+
+The paper defines the RF-to-AC efficiency as
+\begin{equation}
+  \eta = \frac{P_{\mathrm{load}}}{P_{\mathrm{incident}}},
+  \label{eq:eta}
+\end{equation}
+where $P_{\mathrm{load}}$ is the power dissipated in the load resistor and $P_{\mathrm{incident}}$ is the RF power incident on the cell \cite{vinod}. For a power density $S_{\mathrm{inc}}$ on a cell of period $L$, $P_{\mathrm{incident}} = S_{\mathrm{inc}} L^2$. The absorption $A$ in the equation above also counts the power lost in the substrate and in the copper, so it is an upper bound on $\eta$ and equals it only when all absorbed power reaches the load.
+
+\section{EQUIVALENT CIRCUIT OF THE LOOP}
+Near its resonance the loop can be pictured as a series RLC circuit, the usual approach for split-ring structures \cite{wu}. The inductance $L$ comes from the current path around the ring, the capacitance $C$ from the electric field stored between the ring and the ground and across the cell gaps, and the resistance $R$ from the load together with the substrate and copper losses. The circuit of Fig.~\ref{fig:rlc}, in which the source $V$ stands for the voltage induced in the loop by the incident wave, resonates at
+\begin{equation}
+  \omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{\omega_0}{2\pi},
+\end{equation}
+and its quality factor and half-power bandwidth are
+\begin{equation}
+  Q = \frac{1}{R}\sqrt{\frac{L}{C}}, \qquad \mathrm{BW} \approx \frac{f_0}{Q}.
+\end{equation}
+A larger loop raises $L$ and $C$ and lowers $f_0$, which is why the period was retuned from 22.8~mm to 23.1~mm to place the resonance at 2.45~GHz. A small load resistance gives a high $Q$ and a narrow band, in line with the narrow absorption band seen in the simulation. The model is qualitative, and the numerical values come from the full-wave solver.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth,trim=20 40 20 60,clip]{rlc_circuit.png}
+\caption{Series RLC equivalent circuit of the unit cell near resonance}
+\label{fig:rlc}
+\end{figure}
+
+\section{SURFACE CURRENT AND THE DEFECTED GROUND}
+The surface current on a conductor is set by the tangential magnetic field, $\mathbf{J}_s = \hat{\mathbf{n}} \times \mathbf{H}$. At 2.45~GHz the current on the ground plane is not uniform. It is largest under the metal of the loop and almost zero in the central region under the loop opening \cite{vinod}. Removing metal where the current is small changes the current paths very little, so the resonant mode stays where it was. Removing metal where the current is large cuts those paths, shifts the resonance and opens a route for the wave to pass through the ground.
+
+The loop has an inner opening of $L - s - 2W = 14.4$~mm for the paper's dimensions of $L = 22.8$~mm, $s = 0.2$~mm and $W = 4.1$~mm. A square hole of side $d = 12$~mm stays inside this opening, in the low-current region. A hole of $d = 14.6$~mm just exceeds it and reaches the high-current region under the loop. The paper reports that the first leaves the resonance at 2.45~GHz with an efficiency near 90\%, and the second moves it to 2.4~GHz and lowers the efficiency to about 75\%, because more power is transmitted through the hole \cite{vinod}. In terms of the power balance above, the wider hole raises $|S_{21}|^2$ and lowers $A$.
+
+\section{LOAD AND IMPEDANCE EXTRACTION}
+The paper does not give its load. In this work a lumped element is placed across a gap $g$ in the top arm of the loop. To find what a rectifier will see, the lumped load is replaced by a port of reference impedance $Z_0 = 50~\Omega$ at the gap, and the impedance of the cell is obtained from the reflection coefficient at that port,
+\begin{equation}
+  Z = Z_0\,\frac{1 + S_{11}}{1 - S_{11}} .
+\end{equation}
+The result at 2.45~GHz is $Z_s = 4.9 + j3~\Omega$. The cell acts as a source of this impedance, and the largest power transfer to a load happens when the load impedance is its complex conjugate, here $4.9 - j3~\Omega$ \cite{pozar}. For a source of peak open-circuit voltage $V_s$ and resistance $R_s$ the available power is
+\begin{equation}
+  P_{\mathrm{avail}} = \frac{|V_s|^2}{8 R_s}.
+\end{equation}
+
+\section{RECTIFIER THEORY}
+A Schottky diode is the usual rectifying element at microwave frequencies because it has a low junction voltage and a small junction capacitance. The current through the junction depends on the voltage $v$ across it as
+\begin{equation}
+  i = I_s\left(e^{\,v/(nV_T)} - 1\right),
+\end{equation}
+where $I_s$ is the saturation current, $n$ the ideality factor and $V_T = kT/q \approx 25.9$~mV at room temperature. The junction also has a voltage-dependent capacitance
+\begin{equation}
+  C_j(v) = \frac{C_{j0}}{\left(1 - v/V_j\right)^{M}},
+\end{equation}
+with zero-bias capacitance $C_{j0}$, junction potential $V_j$ and grading coefficient $M$, and a series resistance $R_{sd}$ in the diode body. For a capacitance of 0.14~pF the reactance at 2.45~GHz is about $-460~\Omega$, so the input of the diode is a resistance of tens of ohms in series with a large capacitive reactance.
+
+The cell is a source of only a few ohms, and the diode input is much higher. A matching network must therefore raise the impedance seen by the source to the diode value. An L-section, with a series inductor and a shunt capacitor, does this for a transformation from $R_{\mathrm{low}}$ to $R_{\mathrm{high}}$ with
+\begin{equation}
+  Q_m = \sqrt{\frac{R_{\mathrm{high}}}{R_{\mathrm{low}}} - 1}.
+\end{equation}
+A large ratio gives a large $Q_m$, so the match is narrow and loses more power in the components. Because the diode impedance changes with the drive level, the match is correct only near the power it was tuned for, and a small-signal impedance is not enough. The impedance has to be found with a nonlinear (harmonic balance) simulation.
+
+The conversion efficiency of the rectifier is
+\begin{equation}
+  \eta_{\mathrm{RF\text{-}DC}} = \frac{P_{\mathrm{DC}}}{P_{\mathrm{avail}}} = \frac{V_{\mathrm{DC}}^2/R_L}{P_{\mathrm{avail}}},
+  \label{eq:rfdc}
+\end{equation}
+where $V_{\mathrm{DC}}$ is the DC voltage across the load $R_L$. It depends on the input power, because the diode is inefficient at very low power, and on $R_L$, which sets the output voltage. The total efficiency of the harvester is the product of the power reaching the load gap and the rectifier efficiency, and it is expected to be well below the paper's RF-to-AC figure.
+
+\section{SUMMARY}
+The harvester is a resonant loop whose absorption follows from the power balance of the cell. The defected ground keeps that absorption high only if the hole stays in the low-current region. At the load gap the cell behaves as a low-impedance source, and a diode rectifier with an L-section match has to be matched to it. These relations are applied to the simulated model in the next chapter.
+
+\chapter{SIMULATION METHODOLOGY}
+\section{SIMULATION TOOL AND WORKFLOW}
+All simulations were carried out in CST Studio Suite 2019. The electromagnetic models of the unit cell use the frequency-domain solver with a tetrahedral mesh, and the rectifier is simulated in the CST schematic, where a circuit can be connected to the ports of a 3D model. The work followed the order of the paper and then extended it:
+\begin{enumerate}
+  \item the full-ground cell (FG-MS) was built from the paper's dimensions and retuned to resonate at 2.45~GHz;
+  \item the two defected-ground cells (DG-MS, $d = 12$~mm and $d = 14.6$~mm) were obtained from it by etching a square hole in the ground plane, with every other setting unchanged;
+  \item in the proposed design, built on the 14.6~mm cell, the load was replaced by a port to extract the impedance the cell presents at the gap;
+  \item a matched SMS7630 rectifier, fed from that impedance, was simulated over a range of input power.
+\end{enumerate}
+
+\section{UNIT CELL MODEL}
+The unit cell is a single square loop of copper on a grounded RT/duroid 5880 substrate, with a relative permittivity of 2.2 and a loss tangent of 0.0009 \cite{vinod}. The loop and the ground plane are 35~$\mu$m thick. A gap $g$ is cut in the top arm of the loop, and a lumped load $R$ is placed across it. Fig.~\ref{fig:fgms_model} shows the model, and Table~\ref{tab:params} lists its parameters.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,trim=201 14.25 225.75 41.25,clip]{Models/FGMS.png}\\
+  {\small (a) Front: loop, gap and load}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,trim=225 44.25 299.25 56.25,clip]{Models/fgms_back.png}\\
+  {\small (b) Back: full ground plane}
+\end{minipage}
+\caption{CST model of the full-ground unit cell (FG-MS)}
+\label{fig:fgms_model}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the unit cell model}
+\label{tab:params}
+\begin{tabular}{l l c c}
+\toprule
+Symbol & Description & Paper & This work \\
+\midrule
+$L$ & Unit cell period & 22.8~mm & 23.1~mm \\
+$W$ & Loop width & 4.1~mm & 4.1~mm \\
+$s$ & Cell edge spacing & 0.2~mm & 0.2~mm \\
+$h$ & Substrate thickness & 0.8~mm & 0.8~mm \\
+$t$ & Metal thickness & 35~$\mu$m & 35~$\mu$m \\
+$g$ & Load gap & not given & 0.5~mm \\
+$R$ & Load resistance & not given & 1.9~$\Omega$ \\
+$d$ & Ground defect side & 12, 14.6~mm & 12, 14.6~mm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paper does not give the load, its position or the gap, so these are our own choices. The gap was placed at the centre of the top arm of the loop, and its width was set to 0.5~mm. With the paper's period of 22.8~mm, the cell did not resonate at 2.45~GHz. Because a larger loop raises its inductance and capacitance and lowers the resonant frequency (Section~3.3), the period was increased to 23.1~mm, which places the full-ground resonance at 2.446~GHz. All other dimensions are the paper's.
+
+\section{BOUNDARY CONDITIONS AND EXCITATION}
+The metasurface is an infinite periodic array, so only one cell is simulated. Unit-cell boundaries on the four sides in $x$ and $y$ repeat the cell periodically and stand in for its neighbours. Floquet ports are placed above the loop (port $Z_{\max}$) and below the ground plane (port $Z_{\min}$). The port above the loop launches a plane wave at normal incidence ($\theta = 0^\circ$, $\phi = 0^\circ$), and the frequency is swept from 2 to 3~GHz.
+
+The reflection seen by the incident wave is the reflection at the $Z_{\max}$ port, which CST reports as $S_{Z\max,Z\max}$ and which is written $S_{22}$ in this report; the paper calls it $S_{11}$. The transmission through the cell is the coupling from $Z_{\max}$ to $Z_{\min}$. With a full ground plane, no power reaches the lower port.
+
+\section{DEFECTED-GROUND VARIANTS}
+The defected-ground cells differ from the full-ground cell only in the ground plane, in which a square hole of side $d$ is etched, centred under the loop (Fig.~\ref{fig:dgms_model}). Two sizes were simulated, as in the paper. A hole of $d = 12$~mm lies under the opening of the loop, where the surface current is low. A hole of $d = 14.6$~mm reaches the inner edge of the loop, which for $L = 23.1$~mm lies at $L - s - 2W = 14.7$~mm, and so extends into the high-current region. The period, loop, gap, load and boundary conditions are the same as for the full-ground cell.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,trim=330 24 321.75 9,clip]{Models/dgms_front.png}\\
+  {\small (a) Front: loop, gap and load}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,trim=211.5 24 252.75 24,clip]{Models/dgms_back.png}\\
+  {\small (b) Back: ground plane with a square hole}
+\end{minipage}
+\caption{CST model of the defected-ground unit cell (DG-MS)}
+\label{fig:dgms_model}
+\end{figure}
+
+\section{ABSORPTION EFFICIENCY}
+The paper reports the capturing efficiency $P_{\mathrm{load}}/P_{\mathrm{incident}}$ (Eq.~\ref{eq:eta}). In this work, the efficiency of each cell is calculated from its S-parameters as the absorption efficiency of Eq.~\ref{eq:absorption},
+\begin{equation}
+  A = 1 - |S_{22}|^2 - |S_{12}|^2,
+\end{equation}
+where $S_{22}$ is the reflection and $S_{12}$ the transmission defined above. It was evaluated in CST as a post-processing result over the whole sweep. For the full-ground cell the transmission is zero and $A = 1 - |S_{22}|^2$. The absorption efficiency counts all the power the cell takes up, including any power lost in the cell itself, so it is an upper bound on the power delivered to the load.
+
+\section{IMPEDANCE EXTRACTION AT THE LOAD GAP}
+The rectifier has to be matched to the impedance the cell presents at the gap, which the paper does not give. In the proposed design, built on the 14.6~mm cell, the lumped load was replaced by a discrete port of 50~$\Omega$ reference impedance across the same gap (Fig.~\ref{fig:port_model}). With the plane wave incident on the cell, the reflection $S_{11}$ at this port gives the impedance at the gap,
+\begin{equation}
+  Z = Z_0 \, \frac{1 + S_{11}}{1 - S_{11}}, \qquad Z_0 = 50~\Omega,
+\end{equation}
+over the whole sweep from 2 to 3~GHz.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.45\textwidth,trim=301.5 22.5 261.75 2.25,clip]{Models/Metasurface.png}
+\caption{Proposed design: the 14.6~mm cell with the load replaced by a discrete port at the gap}
+\label{fig:port_model}
+\end{figure}
+
+\section{RECTIFIER MODEL}
+The rectifier was simulated in the CST schematic (Fig.~\ref{fig:rect_model}). The source represents the cell at the gap: its internal impedance is set to the extracted impedance, $4.89 + j3.03~\Omega$ at 2.45~GHz, so that the rectifier sees the same source as it would on the metasurface. The source drives a lumped matching network, an SMS7630 Schottky diode, a smoothing capacitor and the load. A voltage probe P1 across the load gives the output voltage. Table~\ref{tab:rect} lists the components, and Appendix~A gives the SPICE model of the diode.
+
+% Wider than the text block: 7.27 in, centred on the A4 sheet (0.5 in to each paper edge).
+% The text block sits 0.125 in right of the paper centre (1.5 in left vs 1.25 in right margin), hence the -0.25 in shift.
+\begin{figure}[htbp]
+\centering
+\makebox[\textwidth][c]{\hspace*{-0.25in}\includegraphics[width=7.27in,trim=97.5 24 198.75 11.25,clip]{Models/Rectifier+Diode_setup.png}}
+\caption{Rectifier model in the CST schematic}
+\label{fig:rect_model}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Components of the rectifier model}
+\label{tab:rect}
+\begin{tabular}{l l c}
+\toprule
+Part & Role & Value \\
+\midrule
+Source & Cell at the gap, internal impedance & $4.89 + j3.03~\Omega$ \\
+Series inductors & Matching network & 0.2~nH, 0.9~nH, 30~nH \\
+Shunt capacitor & Matching network & 3.6~pF \\
+Diode & Rectification & SMS7630 \\
+Shunt capacitor & DC smoothing & 10~pF \\
+$R_L$ & DC load & 3~k$\Omega$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The matching network transforms the low impedance of the cell up to the diode's input impedance, as described in Section~3.6. The SMS7630 was chosen for its low turn-on voltage, which suits the low input power available from ambient RF. The smoothing capacitor removes most of the RF ripple from the output, and the load stands for the device the harvester would supply. The circuit was solved with the harmonic balance simulator, which finds the periodic steady state of the nonlinear diode circuit directly, without simulating the start-up transient.
+
+The input power was set to $-30$, $-20$, $-10$, $-6$ and 0~dBm. At each level the DC output voltage $V_{\mathrm{DC}}$, the average of the voltage at P1, was taken, and the RF-to-DC efficiency was calculated with Eq.~\ref{eq:rfdc} as
+\begin{equation}
+  \eta_{\mathrm{RF\text{-}DC}} = \frac{V_{\mathrm{DC}}^2 / R_L}{P_{\mathrm{in}}}.
+\end{equation}
+
+\chapter{RESULTS AND DISCUSSION}
+\section{REPRODUCTION OF THE DEFECTED-GROUND METASURFACE}
+This section compares the full-ground cell (FG-MS) and the two defected-ground cells (DG-MS, $d = 12$~mm and $d = 14.6$~mm) simulated in CST with the results of Vinod, Kumar and Saha \cite{vinod}. Each figure places the published result beside ours over the same 2--3~GHz range. The reflection coefficient is labelled $S_{11}$ in the paper and $S_{22}$ in our CST port numbering; both are the reflection seen by the incident wave.
+
+\subsection{Reflection}
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{PLOTS/paper/fig6_s11.png}\\
+  {\small (a) Vinod et al.\ \cite{vinod}, Fig.~6}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{PLOTS/comparison/ours_s22.png}\\
+  {\small (b) This work (CST)}
+\end{minipage}
+\caption{Reflection coefficient of the full-ground and defected-ground cells}
+\label{fig:cmp_s11}
+\end{figure}
+
+Fig.~\ref{fig:cmp_s11} shows the reflection of the three cells. The full-ground cell resonates at 2.446~GHz with a dip of $-16.6$~dB. The 12~mm hole moves the resonance to 2.427~GHz and deepens the dip to $-30.8$~dB. The 14.6~mm hole, which reaches the high-current region of the loop, moves it to 2.382~GHz with a dip of $-14.8$~dB.
+
+\subsection{Transmission}
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{PLOTS/paper/fig8_s21.png}\\
+  {\small (a) Vinod et al.\ \cite{vinod}, Fig.~8}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{PLOTS/comparison/ours_s21.png}\\
+  {\small (b) This work (CST)}
+\end{minipage}
+\caption{Transmission through the defected-ground cells. The paper also shows the full-ground cell near $-80$~dB; no transmission result was exported for our full-ground cell.}
+\label{fig:cmp_s21}
+\end{figure}
+
+With a hole in the ground plane, part of the incident wave passes through the cell (Fig.~\ref{fig:cmp_s21}). The transmission peaks at $-13.7$~dB at 2.407~GHz for the 12~mm hole, about 4\% of the incident power, and at $-6.8$~dB at 2.364~GHz for the 14.6~mm hole, about 21\%. The peak levels agree with the paper's $-13.4$~dB and $-7.0$~dB.
+
+\subsection{Absorption Efficiency}
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{PLOTS/paper/fig7_eff.png}\\
+  {\small (a) Vinod et al.\ \cite{vinod}, Fig.~7}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{PLOTS/comparison/ours_eff.png}\\
+  {\small (b) This work (CST)}
+\end{minipage}
+\caption{Efficiency of the full-ground and defected-ground cells. The paper plots the capturing efficiency $P_{\mathrm{load}}/P_{\mathrm{incident}}$; this work plots the absorption efficiency $1-|S_{11}|^2-|S_{21}|^2$, which is an upper bound on it.}
+\label{fig:cmp_eff}
+\end{figure}
+
+The absorption efficiency (Fig.~\ref{fig:cmp_eff}) peaks at 97.8\% at 2.446~GHz for the full-ground cell, 96.3\% at 2.428~GHz for the 12~mm hole and 77.7\% at 2.387~GHz for the 14.6~mm hole. A hole confined to the low-current region therefore costs about 1.5 points, while a hole that reaches the high-current region costs about 20 points, mostly through transmission.
+
+\subsection{Comparison with the Paper}
+\begin{table}[htbp]
+\centering
+\caption{Reproduced results against the paper. Paper values are read from its Figs.~6 and 7 and are accurate to about $\pm 3$~MHz and $\pm 0.5$~dB.}
+\label{tab:cmp}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l ccc cc cc}
+\toprule
+ & \multicolumn{3}{c}{Resonance (GHz)} & \multicolumn{2}{c}{Dip (dB)} & \multicolumn{2}{c}{Peak eff.\ (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Cell & Paper & Ours & $\Delta f$ (MHz) & Paper & Ours & Paper & Ours \\
+\midrule
+FG-MS              & 2.454 & 2.446 & $-8$  & $-17.3$ & $-16.6$ & 92.6 & 97.8 \\
+DG-MS, $d=12$~mm   & 2.458 & 2.427 & $-31$ & $-22.8$ & $-30.8$ & 90.1 & 96.3 \\
+DG-MS, $d=14.6$~mm & 2.392 & 2.382 & $-10$ & $-16.4$ & $-14.8$ & 75.0 & 77.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cmp} summarises the comparison. The trend of the paper is reproduced: the 12~mm hole keeps the efficiency close to the full-ground value, and the 14.6~mm hole lowers it by about 20 points and moves the resonance down. Our efficiencies are 2.7 to 6.2 points higher than the paper's, which is expected, since the absorption efficiency also counts the power lost in the copper and the substrate.
+
+The full-ground and 14.6~mm resonances lie 8 and 10~MHz below the paper's, a small offset of the kind expected between two solvers and from our assumed load. The 12~mm cell does not follow this pattern. Its resonance is 31~MHz below the paper's and lies below our own full-ground resonance, whereas in the paper it lies slightly above it. Its transmission peak is likewise about 30~MHz low, although its level matches. The leakage through the hole is therefore reproduced, but a difference specific to the 12~mm model, such as the hole geometry or the assumed load and gap, shifts its resonance. [This is still being checked.]
+
+\section{EXTENSION OF THE PAPER'S WORK}
+\subsection{Impedance at the Load Gap}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{PLOTS/overlays/smith_proposed_design.png}
+\caption{Impedance seen at the load gap from 2 to 3~GHz, referred to 50~$\Omega$}
+\label{fig:smith}
+\end{figure}
+
+Fig.~\ref{fig:smith} shows the impedance at the gap of the proposed design, the 14.6~mm cell with its load replaced by a port (Section~4.6). At 2.45~GHz it is $4.89 + j3.03~\Omega$. The reactance falls to zero at 2.417~GHz, where the impedance is $4.81~\Omega$, and the resistance stays between 4.6 and 9~$\Omega$ across the band. The cell is therefore far from 50~$\Omega$, and a diode rectifier cannot be connected to it directly. For maximum power transfer at 2.45~GHz the rectifier and its matching network must present about $4.9 - j3.0~\Omega$ at the gap.
+
+\subsection{Output Voltage}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{PLOTS/rfdc/voltage_waveform_m20dBm.png}
+\caption{Output voltage across the 3~k$\Omega$ load at $-20$~dBm input power, over two RF cycles}
+\label{fig:vout}
+\end{figure}
+
+The rectifier of Section~4.7 was fed from the extracted impedance of the cell and drove a 3~k$\Omega$ load. Fig.~\ref{fig:vout} shows the voltage across the load at $-20$~dBm input power over two cycles of the 2.45~GHz input. The output is a steady DC level of 0.202~V. The ripple is $\pm 3.1$~mV, about 1.5\% of the DC level, and repeats once per RF cycle (0.41~ns), as expected for a single-diode rectifier. The 10~pF smoothing capacitor therefore removes nearly all of the RF component, and the load receives an almost pure DC voltage.
+% [Check: 0.202 V on 3 kOhm is 13.6 uW, more than the 10 uW available at -20 dBm.
+%  The 34.05 % efficiency matches the P1 Common voltage (0.101 V). Confirm which voltage
+%  and which input-power definition were used before finalising this section.]
+
+\subsection{RF-to-DC Efficiency}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{PLOTS/rfdc/eff_vs_pin.png}
+\caption{RF-to-DC efficiency of the rectifier against input power at 2.45~GHz, with a 3~k$\Omega$ load: simulated points and a quadratic fit}
+\label{fig:rfdc_eff}
+\end{figure}
+
+The rectifier was then simulated at five input power levels (Fig.~\ref{fig:rfdc_eff}, Table~\ref{tab:rfdc}). The efficiency rises from 11.8\% at $-30$~dBm to a peak of 43.1\% at $-10$~dBm, and falls to 17.4\% at 0~dBm.
+
+\begin{table}[htbp]
+\centering
+\caption{Simulated RF-to-DC efficiency of the rectifier}
+\label{tab:rfdc}
+\begin{tabular}{cc}
+\toprule
+Input power (dBm) & RF-to-DC efficiency (\%) \\
+\midrule
+$-30$ & 11.75 \\
+$-20$ & 34.05 \\
+$-10$ & 43.13 \\
+$-6$  & 38.84 \\
+0     & 17.44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The shape of the curve follows from the diode. At low power the RF voltage across the SMS7630 is small compared with its turn-on voltage, so the diode conducts for only a small part of each cycle and most of the power is lost in its series resistance and junction. As the power rises the diode conducts more fully and the efficiency increases. Above about $-10$~dBm the efficiency falls again, for two reasons: the matching network was designed for one drive level, and the diode impedance moves away from it as the drive changes (Section~3.6), and the larger reverse voltage across the diode at high power drives it towards breakdown. A quadratic fit through the five points places the peak at $-13.7$~dBm and 43.0\%; with points only at $-20$ and $-10$~dBm on either side, the exact peak lies somewhere between them. The range of highest efficiency, from about $-20$ to $-6$~dBm, matches the low input powers expected from ambient RF sources.
+
+\section{SUMMARY}
+The full-ground and defected-ground cells were reproduced in CST. The trend of the paper holds: a 12~mm hole in the ground keeps the absorption efficiency at 96.3\%, close to the full-ground 97.8\%, while a 14.6~mm hole that reaches the high-current region lowers it to 77.7\%. The full-ground and 14.6~mm resonances agree with the paper to within 10~MHz, and the 12~mm resonance lies 31~MHz lower. In the proposed design, built on the 14.6~mm cell, the cell presents $4.89 + j3.03~\Omega$ at the gap at 2.45~GHz. A matched SMS7630 rectifier fed from this impedance reaches a peak RF-to-DC efficiency of 43.1\% at $-10$~dBm, stays above 34\% from $-20$ to $-6$~dBm, and delivers a smooth DC output with a ripple of about 1.5\%.
+
+\chapter{CONCLUSIONS AND SCOPE FOR FUTURE WORK}
+\section{CONCLUSIONS}
+This work reproduced the defected-ground metasurface of Vinod, Kumar and Saha in CST Studio Suite and carried out the simulation part of its future work by designing a rectifier for it. The main conclusions are as follows.
+
+\subsection{Reproduction of the Defected-Ground Metasurface}
+The single square loop cell on RT/duroid 5880 was reproduced with a 1.9~$\Omega$ load across a 0.5~mm gap, after the period was retuned from 22.8~mm to 23.1~mm to bring the resonance to 2.45~GHz. The central claim of the paper holds: a hole etched in the ground plane under the low-current region of the loop barely affects the cell. The 12~mm hole keeps the absorption efficiency at 96.3\%, against 97.8\% with a full ground, while the 14.6~mm hole, which reaches the high-current region, lowers it to 77.7\% because part of the incident power passes through the hole. These follow the paper's 92.6\%, 90.1\% and 75.0\%. Our values are higher because the absorption efficiency also counts the power lost in the cell, so it is an upper bound on the paper's load-power efficiency. The full-ground and 14.6~mm resonances agree with the paper to within 10~MHz. The 12~mm resonance lies 31~MHz lower, while its transmission level matches, which points to a difference in that model rather than in the method.
+
+\subsection{Impedance at the Load Gap}
+In the proposed design, built on the 14.6~mm cell, the cell presents $4.89 + j3.03~\Omega$ at the gap at 2.45~GHz, and its resistance stays between 4.6 and 9~$\Omega$ across 2--3~GHz. The cell is a low-impedance source, far from 50~$\Omega$, so a rectifier cannot be connected to it without a matching network that presents the conjugate impedance, about $4.9 - j3.0~\Omega$.
+
+\subsection{Rectifier Performance}
+An SMS7630 Schottky diode rectifier with a lumped matching network, fed from the extracted impedance and driving a 3~k$\Omega$ load, reaches a peak RF-to-DC efficiency of 43.1\% at $-10$~dBm and stays above 34\% from $-20$ to $-6$~dBm. The efficiency falls at lower power, where the diode barely conducts, and at higher power, where the match drifts and the diode approaches breakdown. The 10~pF smoothing capacitor keeps the output ripple at about 1.5\% of the DC level. The rectifier is therefore best suited to the low input powers available from ambient RF, which is the intended use of the harvester.
+
+\section{SCOPE FOR FUTURE WORK}
+All results in this report are from simulation. The following directions are identified for future work:
+
+\begin{enumerate}
+  \item \textbf{Fabrication of the metasurface:} Fabricate an array of the defected-ground cells on RT/duroid 5880 by PCB etching, with the ground-plane holes on the back and the rectifier mounted in the hole of each cell, so that no extra layer is needed. The array should be large enough for the periodic assumption of the unit-cell simulation to hold.
+  \item \textbf{Benchmarking with 2.4~GHz radiation:} Illuminate the fabricated array with a 2.4~GHz source, first a horn antenna fed by a signal generator in an anechoic environment at known power density, and then a Wi-Fi router as a real ambient source. Measure the reflection of the array and the DC output against incident power and distance, and compare the measured load-power and RF-to-DC efficiencies with the simulated values.
+  \item \textbf{Improved rectifier design:} Add capacitor banks at the output to store the harvested energy and to reduce the ripple further, so that the rectifier can supply a load in bursts, as a low-power IoT node requires. Other improvements include a voltage-doubler stage to raise the output voltage, a matching network that holds over a wider range of input power, and component models that include the parasitics of real parts and of the PCB.
+\end{enumerate}
+
+% ════════════════════════════════════════════════════
+%  APPENDICES
+% ════════════════════════════════════════════════════
+\appendix
+% Appendix chapters print as "APPENDIX A" instead of "CHAPTER A".
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{14}{16}\bfseries\centering}
+  {APPENDIX \thechapter}
+  {0pt}
+  {\MakeUppercase}
+
+\chapter{SMS7630 DIODE MODEL PARAMETERS}
+The SMS7630 Schottky diode in the rectifier of Section~4.7 was simulated with the manufacturer's SPICE model parameters, listed in Table~\ref{tab:sms7630}. KF and AF are not set in the model declaration below; SPICE uses their default values, which are the ones listed.
+
+\begin{table}[htbp]
+\centering
+\caption{SPICE model parameters of the SMS7630 Schottky diode}
+\label{tab:sms7630}
+\begin{tabular}{l l c}
+\toprule
+Parameter & Description & Value \\
+\midrule
+IS  & Saturation current & 5~$\mu$A \\
+RS  & Series resistance & 20~$\Omega$ \\
+N   & Ideality factor & 1.05 \\
+TT  & Transit time & 10~ps \\
+CJO & Zero-bias junction capacitance & 0.14~pF \\
+VJ  & Junction potential & 0.34~V \\
+M   & Junction grading coefficient & 0.40 \\
+EG  & Activation energy & 0.69~eV \\
+XTI & Saturation-current temperature exponent & 2.0 \\
+KF  & Flicker noise coefficient & 0 \\
+AF  & Flicker noise exponent & 1.0 \\
+FC  & Forward-bias depletion capacitance coefficient & 0.5 \\
+BV  & Reverse breakdown voltage & 2.0~V \\
+IBV & Current at breakdown voltage & 100~$\mu$A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model declaration used in the simulation is:
+\begin{center}
+  \texttt{.MODEL SMS7630 D(IS=5E-6 N=1.05 RS=20 CJO=0.14E-12 M=0.4}\\
+  \texttt{VJ=0.34 EG=0.69 XTI=2 FC=0.5 BV=2 IBV=1E-4 TT=1E-11)}
+\end{center}
+
+% ════════════════════════════════════════════════════
+%  REFERENCES
+% ════════════════════════════════════════════════════
+\renewcommand{\bibname}{REFERENCES}
+\begin{thebibliography}{99}
+\bibitem{pendry}
+  J.~B. Pendry and D.~R. Smith, ``Reversing light with negative refraction,'' \textit{Physics Today}, vol.~57, no.~6, p.~37, 2004.
+\bibitem{zhang}
+  Y.~Zhang, W.~Yang, X.~Li, and G.~Liu, ``Design and analysis of a broadband microwave metamaterial absorber,'' \textit{IEEE Photonics Journal}, vol.~15, no.~3, Art.~no.~4600810, June 2023.
+\bibitem{wang}
+  Y.~Wang, B.~Liu, H.~Liu, N.~Wang, S.~Lin, and X.~Zhang, ``Broadband energy harvesting metasurface covering WiFi band with wide-angle incidence,'' in \textit{Proc. IEEE Int. Symp. Antennas Propag. (ISAP)}, 2023, doi: 10.1109/ISAP57493.2023.10388729.
+\bibitem{liu}
+  X.~Liu, N.~Liu, and X.~Sheng, ``A bandwidth-enhanced metasurface for wireless energy harvesting,'' in \textit{Proc. IEEE Wireless Power Technol. Conf. Expo (WPTCE)}, 2025, doi: 10.1109/WPTCE62521.2025.11062103.
+\bibitem{chaudhary}
+  V.~K. Chaudhary, H.~S. Khaliq, J.~Ur-Rehman Kazim, M.~Zubair, M.~Imran, and Q.~Abbasi, ``Hilbert curve based optically transparent metasurface absorber for microwave energy harvesting,'' in \textit{Proc. IEEE Int. Symp. Antennas Propag. USNC-URSI Radio Sci. Meeting (AP-S/USNC-URSI)}, 2026, doi: 10.1109/AP-S/USNC-URSI60190.2026.11675349.
+\bibitem{varis}
+  C.~A. Varis, A.~Suseelan, P.~V. Arjun, and N.~Yogesh, ``Experimental demonstration of microwave energy harvesting metasurface,'' in \textit{Proc. Photonics Electromagn. Res. Symp. -- Spring (PIERS-Spring)}, Abu Dhabi, UAE, May 2025, doi: 10.1109/PIERS-SPRING66516.2025.11276594.
+\bibitem{lei}
+  C.~Lei, L.~Deng, S.~Huang, and L.-L. Qiu, ``Dual-band rectifying metasurface for energy harvesting with second-order response,'' \textit{IEEE Antennas Wireless Propag. Lett.}, vol.~25, no.~4, p.~1502, Apr. 2026.
+\bibitem{wu}
+  M.~F. Wu, F.~Y. Meng, Q.~Wu, J.~Wu, and L.~W. Li, ``A compact equivalent circuit model for the SRR structure in metamaterials,'' in \textit{Proc. Asia-Pacific Microw. Conf. (APMC)}, 2005.
+\bibitem{vinod}
+  V.~K. Vinod, R.~A. Kumar, and C.~Saha, ``Defected ground metasurface for RF energy harvesting,'' in \textit{Proc. IEEE Microw. Antennas Propag. Conf. (MAPCON)}, 2025, doi: 10.1109/MAPCON65020.2025.11425857.
+\bibitem{pozar}
+  D.~M. Pozar, \textit{Microwave Engineering}, 4th ed. Hoboken, NJ, USA: Wiley, 2012.
+\end{thebibliography}
+
+\end{document}

@@ -33,3 +33,8 @@ venv/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# Additional LaTeX generated lists
+*.lof
+*.lot
+*.nlo

@@ -1,7 +1,8 @@
 ---
 title: "Project Progress Log"
 project: "Energy Harvesting Metasurface for Low Power IoT Devices"
-last_updated: 2026-09-29
+last_updated: 2026-12-08
+status: submitted and closed (teammate resolved remaining issues)
 tags:
   - project/log
   - s7-capstone
@@ -165,3 +166,92 @@ This log tracks the progress, architectural decisions, technical milestones, and
 - [ ] Construct preliminary LTspice PMU simulation schematic (LTC3108 cold-start vs. BQ25504 MPPT boost) driving an intermittent IoT load.
 
 
+
+---
+
+## Session 05 — 2026-11-27
+**Focus:** Scope Narrowed to CST Simulation, Benchmark Reproduction Guides, and Report Template
+
+### Objectives
+- Narrow the working scope on the professor's advice.
+- Prepare step-by-step CST procedures to reproduce two published 2.45 GHz-range metasurface harvesters as benchmarks.
+- Set up the S7 project report in the NIT Calicut format used for the S6 report.
+
+### Work Completed
+1. **Scope Decision (Professor's Advice):**
+   - Work is now limited to **CST Studio Suite** electromagnetic simulation of the metasurface.
+   - PCB design and LTspice/ADS circuit simulation (rectifier, PMU) are **on hold** and dropped from the current plan.
+2. **CST Benchmark Reproduction Guides (`docs/`, written 2026-11-26):**
+   - `CST_Benchmark_Bandwidth_Enhanced_Metasurface.md` — reproduces *Liu et al., WPTCE 2025*: four models built in order, starting with the single-band notched metasurface (Fig. 4, $S_{11}$ vs $r_2$, $\eta \approx 96\%$, 2.4–3.2 GHz). Missing paper dimensions (via position/radius, notch angle, copper thickness) to be taken from the group's AWPL 2024 paper or found by calibration.
+   - `CST_Benchmark_Defected_Ground_Metasurface.md` — reproduces *Vinod et al., MAPCON 2025*: three single-square-loop variants differing only in the ground plane, with the rectifier placed in an etched ground slot. Authors used HFSS, so ~10–20 MHz resonance shift is acceptable; unknown load connection and polarization handled by a load-sweep calibration.
+   - Both guides target CST Studio Suite 2019; menu paths are written from documentation and still need checking on a running copy (steps marked 🔶).
+3. **Literature:** Added `papers/ECM-squareSRR.pdf` (equivalent circuit model of a square SRR).
+4. **Presentation:** Deck moved to `docs/presentations/Final Year Project/`; old `docs/presentations/main.tex`, `letter.tex` and PDFs removed.
+5. **Project Report Template (`docs/reports/S7_Report/`):**
+   - Built from the S6 report (`docs/reports/S6_PROJECT.zip`), keeping its exact formatting (margins, Times font, heading styles, page numbering).
+   - Front page, certificate and acknowledgement filled in for this project; abstract, chapters, appendix and references left as placeholders.
+   - Guide credits corrected: **Dr. Sandeep J** (Guide, Assistant Professor, Dept. of Electrical Engineering) and **Dr. Natesan Yogesh** (Co-Guide, Associate Professor, Dept. of Physics).
+
+### Key Technical Decisions
+- **CST-only scope:** all current effort goes to the EM unit cell; circuit-side objectives are deferred.
+- **Benchmark first:** reproduce published results in CST before designing our own unit cell, so our results use the same efficiency and bandwidth definitions.
+
+### Next Steps & Open Items
+- [ ] Get N. Liu et al., *IEEE AWPL* vol. 23, no. 11, 2024 via NITC access to fill in the missing Liu 2025 geometry.
+- [ ] Build and validate Model A of the Liu 2025 benchmark in CST; record version notes for 🔶 steps.
+- [ ] Build the three Vinod 2025 ground-plane variants in CST and run the load calibration.
+- [ ] Begin our own 2.45 GHz unit cell design in CST using the validated benchmark setup.
+- [ ] Fill in the report chapters as simulation results come in.
+
+---
+
+## Session 06 — 2026-11-28 to 2026-11-30
+**Focus:** CST Results, Rectifier Design, and Completion of the S7 Report
+
+### Objectives
+- Finish the Vinod et al. (MAPCON 2025) reproduction in CST and compare it against the paper.
+- Carry out the paper's future work in simulation: impedance extraction at the load gap and a matched rectifier.
+- Complete every chapter of the S7 report and hand the project over for the presentation.
+
+### Work Completed
+1. **Reproduction of the defected-ground metasurface (CST, frequency-domain solver, tetrahedral mesh):**
+   - Model: single square loop on RT/duroid 5880 (h = 0.8 mm), W = 4.1 mm, s = 0.2 mm, t = 35 µm, gap g = 0.5 mm, load R = 1.9 Ω; period retuned from 22.8 to 23.1 mm.
+   - Absorption efficiency ($1-|S_{11}|^2-|S_{21}|^2$): FG-MS 97.8 % at 2.446 GHz, DG-MS 12 mm 96.3 % at 2.428 GHz, DG-MS 14.6 mm 77.7 % at 2.387 GHz (paper: 92.6 / 90.1 / 75.0 %).
+   - Paper values measured from its Figs. 6–8 by pixel calibration; FG and 14.6 mm resonances within 10 MHz of the paper, 12 mm resonance 31 MHz low (transmission level matches).
+2. **Proposed design and rectifier (built on the 14.6 mm cell):**
+   - Load replaced by a 50 Ω discrete port: gap impedance $4.89 + j3.03\,\Omega$ at 2.45 GHz (Smith chart).
+   - CST schematic, harmonic balance: source at the extracted impedance, matching network (0.2, 0.9, 30 nH series; 3.6 pF shunt), SMS7630, 10 pF smoothing, 3 kΩ load.
+   - RF-to-DC efficiency: 11.75 / 34.05 / 43.13 / 38.84 / 17.44 % at −30 / −20 / −10 / −6 / 0 dBm; DC output 0.202 V (±3.1 mV ripple) at −20 dBm.
+   - SMS7630 SPICE parameters confirmed against the manufacturer's datasheet table.
+3. **Report (`docs/reports/S7_Report/`, 36 pages, NITC format from the S6 report):**
+   - Chapters 1–6 and Appendix A (SMS7630 model) written; abstract rewritten after the simulations and cut to ~190 words; problem statement reframed around reproduction plus future work.
+   - Chapter 5 places the paper's Figs. 6–8 beside our results with a comparison table.
+   - Lists of abbreviations and symbols populated; bibliography removed (references only, all cited).
+4. **Plotting tools (`S7_Report/plot_cst.py`, `plot_smith.py`, `plot_parabola.py`):** CST ASCII exports → report-ready figures (overlays, half-width comparison panels, Smith chart, efficiency vs input power with quadratic fit).
+5. **Handover:** `S7_Report/README.md` maps every figure to its file, lists slide numbers, terminology, rebuild commands and open issues; folder handed to a teammate for the presentation.
+
+### Key Technical Decisions
+- **Absorption efficiency** used instead of the paper's load-power (capturing) efficiency; stated in the report as an upper bound.
+- **Liu et al. (WPTCE 2025) benchmark not pursued:** effort went entirely to the Vinod et al. reproduction and its rectifier extension. Session 05's Liu items are closed as dropped.
+- **Proposed design built on the 14.6 mm cell**, with the rectifier source set to the extracted gap impedance.
+- PCB fabrication and measurement moved to future work (fabricated array, horn / Wi-Fi router benchmarking at 2.4 GHz, rectifier capacitor banks).
+
+### Open Items at Close
+- [ ] **−20 dBm power mismatch:** 0.202 V across 3 kΩ is 13.6 µW out for 10 µW in; the 34.05 % matches the "P1 Common" voltage (0.101 V). Efficiency points or voltage figure need correcting (check CST input-power definition for a non-50 Ω source).
+- [ ] **12 mm resonance offset** (31 MHz low) unexplained.
+- [ ] **Rectifier schematic image** (`Models/Rectifier+Diode_setup.png`) still shows 1 kΩ; simulation used 3 kΩ. Replace with the same filename and framing.
+- [ ] Presentation (handled by teammate).
+
+### Project Status
+**S7 phase closed on 2026-11-30.** Report complete in `docs/reports/S7_Report/`; see its `README.md` for navigation.
+
+
+---
+
+## Session 07 — 2026-12-08
+**Focus:** Submission Confirmation and Repository Closure
+
+- The user confirmed that the teammate resolved the issues listed at the close of Session 06, including the −20 dBm power mismatch, 12 mm resonance offset, and rectifier schematic load label.
+- The presentation and project submission are complete; the project is closed with no remaining action items.
+- Session 06 records the historical handover state. Resolution details and corrected numerical values were not supplied in this session; its technical results are retained as historical records.
+- Remaining report, presentation, benchmark, and supporting files are archived in the repository.
